@@ -29,6 +29,9 @@ class PermissionCatalog
                 'products.create' => 'Tambah produk',
                 'products.update' => 'Ubah produk',
                 'products.delete' => 'Hapus produk',
+                'products.import' => 'Import produk',
+                'products.export' => 'Export produk',
+                'products.stock-adjust' => 'Penyesuaian stok',
             ],
             'Product Category Management' => [
                 'product-categories.view' => 'Lihat kategori',

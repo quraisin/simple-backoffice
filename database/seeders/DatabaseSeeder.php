@@ -41,5 +41,12 @@ class DatabaseSeeder extends Seeder
         $superAdmin->syncRoles([$superAdminRole]);
 
         $superAdmin->givePermissionTo(Permission::where('name', 'dashboard.access')->where('guard_name', 'web')->firstOrFail());
+
+        $superAdmin->givePermissionTo(
+            Permission::query()
+                ->where('guard_name', 'web')
+                ->whereIn('name', array_filter(PermissionCatalog::names(), fn (string $name) => str_starts_with($name, 'products.')))
+                ->get(),
+        );
     }
 }

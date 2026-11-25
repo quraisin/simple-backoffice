@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\AdminManagementController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,6 +36,23 @@ Route::middleware(['auth', 'active.admin'])->group(function () {
         Route::post('/{user}/verify', [AdminManagementController::class, 'verify'])->name('verify');
         Route::put('/{user}/password', [AdminManagementController::class, 'resetPassword'])->name('password.update');
         Route::delete('/{user}/destroy', [AdminManagementController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('products')->name('products.')->group(function () {
+        Route::get('/', [ProductController::class, 'index'])->middleware('permission:products.view')->name('index');
+        Route::get('/create', [ProductController::class, 'create'])->middleware('permission:products.create')->name('create');
+        Route::post('/', [ProductController::class, 'store'])->middleware('permission:products.create')->name('store');
+        Route::get('/audit', [ProductController::class, 'audits'])->middleware('permission:products.view')->name('audit');
+        Route::get('/export', [ProductController::class, 'export'])->middleware('permission:products.export')->name('export');
+        Route::post('/import', [ProductController::class, 'import'])->middleware('permission:products.import')->name('import');
+        Route::get('/{product}', [ProductController::class, 'show'])->middleware('permission:products.view')->withTrashed()->name('show');
+        Route::get('/{product}/edit', [ProductController::class, 'edit'])->middleware('permission:products.update')->name('edit');
+        Route::put('/{product}', [ProductController::class, 'update'])->middleware('permission:products.update')->name('update');
+        Route::patch('/{product}/status', [ProductController::class, 'status'])->middleware('permission:products.update')->name('status');
+        Route::post('/{product}/stock', [ProductController::class, 'adjustStock'])->middleware('permission:products.stock-adjust')->name('stock');
+        Route::post('/{product}/duplicate', [ProductController::class, 'duplicate'])->middleware('permission:products.create')->name('duplicate');
+        Route::delete('/{product}/destroy', [ProductController::class, 'destroy'])->middleware('permission:products.delete')->name('destroy');
+        Route::patch('/{product}/restore', [ProductController::class, 'restore'])->middleware('permission:products.update')->name('restore');
     });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');

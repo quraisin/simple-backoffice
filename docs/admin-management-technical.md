@@ -56,7 +56,7 @@ php artisan migrate --seed
 | --- | --- |
 | Dashboard | `dashboard.access` |
 | Admin Management | `admin-management.view`, `admin-management.create`, `admin-management.update`, `admin-management.delete`, `admin-management.activate`, `admin-management.deactivate`, `admin-management.verify`, `admin-management.reset-password` |
-| Product Management | `products.view`, `.create`, `.update`, `.delete` |
+| Product Management | `products.view`, `.create`, `.update`, `.delete`, `.import`, `.export`, `.stock-adjust` |
 | Product Category Management | `product-categories.view`, `.create`, `.update`, `.delete` |
 | Cart Management | `carts.view`, `.create`, `.update`, `.delete` |
 | Orders Management | `orders.view`, `.create`, `.update`, `.delete` |

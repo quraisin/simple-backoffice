@@ -87,6 +87,9 @@
             @hasrole('super-admin')
                 <a href="{{ route('admin-management.index') }}" @class(['active' => request()->routeIs('admin-management.*')])>Admin Management</a>
             @endhasrole
+            @can('products.view')
+                <a href="{{ route('products.index') }}" @class(['active' => request()->routeIs('products.*')])>Products</a>
+            @endcan
         </nav>
         <div class="account">
             <span>{{ auth()->user()->email }}</span>

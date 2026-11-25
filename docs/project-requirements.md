@@ -24,8 +24,8 @@ Urutan berikut menjadi roadmap implementasi. Setiap fitur dimulai setelah requir
 | --- | --- | --- |
 | 1 | [Authentication dan Authorization](authentication-authorization-requirements.md) | Selesai |
 | 2 | [Admin Management](admin-management-requirements.md) | Selesai |
-| 3 | Product Management | Berikutnya |
-| 4 | Product Category Management | Menunggu |
+| 3 | [Product Management](product-management-requirements.md) | Selesai |
+| 4 | Product Category Management | Berikutnya |
 | 5 | Cart Management | Menunggu |
 | 6 | Orders Management | Menunggu |
 
