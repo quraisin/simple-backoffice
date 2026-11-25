@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Support\PermissionCatalog;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
@@ -27,10 +28,7 @@ class DatabaseSeeder extends Seeder
             'guard_name' => 'web',
         ]);
 
-        $dashboardPermission = Permission::firstOrCreate([
-            'name' => 'dashboard.access',
-            'guard_name' => 'web',
-        ]);
+        PermissionCatalog::ensureExists();
 
         $superAdmin = User::firstOrCreate(
             ['email' => 'superadmin@admin.com'],
@@ -42,8 +40,6 @@ class DatabaseSeeder extends Seeder
 
         $superAdmin->syncRoles([$superAdminRole]);
 
-        if (! $superAdmin->hasDirectPermission($dashboardPermission)) {
-            $superAdmin->givePermissionTo($dashboardPermission);
-        }
+        $superAdmin->givePermissionTo(Permission::where('name', 'dashboard.access')->where('guard_name', 'web')->firstOrFail());
     }
 }

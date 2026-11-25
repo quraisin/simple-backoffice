@@ -43,6 +43,7 @@ php artisan migrate --seed
 - Login memvalidasi email dan password, menggunakan `Auth::attempt`, membatasi percobaan gagal, lalu meregenerasi session ID.
 - Logout menghapus autentikasi, menginvalidasi session, meregenerasi token CSRF, lalu redirect ke `/login`.
 - Form login dan logout memakai token CSRF.
+- Login menolak akun dengan `is_active = false`; middleware `active.admin` mengakhiri sesi user yang dinonaktifkan saat request terlindungi berikutnya.
 
 ## Tampilan
 

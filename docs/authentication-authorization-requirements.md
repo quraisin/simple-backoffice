@@ -27,6 +27,7 @@ Menyediakan autentikasi admin dan dasar otorisasi untuk dashboard backoffice.
 - Role default: `super-admin` dan `admin`.
 - Permission ditempel langsung ke user, bukan ke role.
 - Dashboard memerlukan autentikasi dan otorisasi.
+- Akun admin nonaktif tidak dapat login; sesi yang tersisa harus dihentikan oleh middleware pada request berikutnya.
 - Seeder superadmin harus idempotent.
 - Tampilan login dan dashboard sederhana, profesional, responsif, dengan tema dark/night dan tanpa branding khusus pada tahap ini.
 

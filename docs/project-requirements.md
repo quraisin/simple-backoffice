@@ -1,0 +1,59 @@
+# Project Requirements
+
+Status: Baseline project requirements
+
+## Tujuan
+
+Membangun website dashboard backoffice untuk mengelola admin, produk, kategori produk, cart, order, role, dan permission.
+
+## Stack
+
+- Laravel 13
+- PHP 8.3
+- PostgreSQL
+- HTML dan CSS
+- Blade dan Livewire
+- Laravel Reverb dan WebSocket
+- Spatie Laravel Permission
+
+## Urutan fitur
+
+Urutan berikut menjadi roadmap implementasi. Setiap fitur dimulai setelah requirement-nya dikumpulkan dan didokumentasikan.
+
+| Urutan | Fitur | Status |
+| --- | --- | --- |
+| 1 | [Authentication dan Authorization](authentication-authorization-requirements.md) | Selesai |
+| 2 | [Admin Management](admin-management-requirements.md) | Selesai |
+| 3 | Product Management | Berikutnya |
+| 4 | Product Category Management | Menunggu |
+| 5 | Cart Management | Menunggu |
+| 6 | Orders Management | Menunggu |
+
+Role dan permission dikelola sebagai bagian dari authorization dan Admin Management; permission diberikan langsung kepada user, bukan kepada role.
+
+## Cara kerja dan dokumentasi
+
+- Kerjakan fitur satu per satu mengikuti urutan roadmap.
+- Sebelum mulai mengimplementasikan sebuah fitur, kumpulkan requirement dan buat dokumen requirement untuk fitur tersebut.
+- Perbarui dokumen requirement setiap ada perubahan atau keputusan baru.
+- Setelah implementasi fitur selesai, buat dokumentasi teknis yang menjelaskan route, data, proses, authorization, dan file utama yang terlibat.
+- Gunakan dokumen requirement fitur sebagai acuan implementasi dan dokumentasi teknis sebagai catatan perilaku sistem yang sudah dibuat.
+
+## Requirement awal Authentication dan Authorization
+
+- Hapus route, tampilan Blade, dan halaman authentication bawaan Laravel yang disediakan starter kit; ganti dengan halaman khusus bergaya sederhana dan profesional.
+- Halaman dashboard dan authentication menggunakan tema dark/night.
+- Login admin menggunakan email dan password.
+- Sediakan akun superadmin melalui seeder:
+  - Email: `superadmin@admin.com`
+  - Password awal: `behemoth140191`
+- Role default adalah `super-admin` dan `admin`.
+- Authorization menggunakan Spatie Laravel Permission. Permission diberikan langsung pada user.
+- Sesi admin berakhir setelah 30 menit tanpa aktivitas.
+- Zona waktu aplikasi adalah `Asia/Jakarta`.
+
+Detail requirement Authentication dan Authorization berada di [authentication-authorization-requirements.md](authentication-authorization-requirements.md), dengan implementasi dijelaskan di [authentication-authorization-technical.md](authentication-authorization-technical.md).
+
+## Riwayat perubahan
+
+- 2026-11-25: Baseline requirement proyek dicatat dari arahan awal. Roadmap mengikuti urutan enam fitur yang ditentukan; Product Management menjadi fitur berikutnya setelah Authentication, Authorization, dan Admin Management.
