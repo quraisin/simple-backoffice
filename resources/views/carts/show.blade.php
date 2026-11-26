@@ -7,7 +7,7 @@
         <div><p class="eyebrow">Cart Management / Detail</p><h1>Cart #{{ $cart->id }}</h1><p class="muted">Status: <span class="badge {{ $cart->status === 'active' ? 'active' : 'inactive' }}">{{ ucfirst($cart->status) }}</span></p></div>
         <div class="actions"><a class="button" href="{{ route('carts.index') }}">Kembali</a>
             @if ($cart->isActive()) @can('carts.create') <a class="button primary" href="{{ route('carts.items.create', $cart) }}">Add to Cart</a> @endcan @endif
-            <button class="button" type="button" disabled title="Checkout tersedia setelah Orders Management dibuat">Checkout (segera tersedia)</button>
+            @if ($cart->isActive()) @can('orders.create')<form method="POST" action="{{ route('carts.checkout', $cart) }}" onsubmit="return confirm('Proses checkout untuk cart ini? Stok akan dikurangi dan cart menjadi inactive.')">@csrf<button class="button primary" type="submit">Checkout</button></form>@else<button class="button" type="button" disabled title="Anda tidak memiliki permission checkout">Checkout</button>@endcan @else<button class="button" type="button" disabled>Cart sudah checkout</button>@endif
         </div>
     </div>
 

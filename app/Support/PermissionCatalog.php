@@ -50,7 +50,7 @@ class PermissionCatalog
                 'orders.view' => 'Lihat order',
                 'orders.create' => 'Tambah order',
                 'orders.update' => 'Ubah order',
-                'orders.delete' => 'Hapus order',
+                'orders.cancel' => 'Batalkan order',
             ],
         ];
     }

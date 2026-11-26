@@ -1,12 +1,12 @@
 # Cart Management — Requirements
 
-Status: Selesai untuk lingkup Cart Management tahap ini. Integrasi checkout dan perubahan lifecycle final dibahas pada Orders Management.
+Status: Selesai. Integrasi checkout dan perubahan lifecycle ditetapkan di Orders Management.
 
 ## Tujuan dan cakupan
 
 Cart adalah daftar produk untuk customer yang dibuat dan dikelola admin/super-admin melalui dashboard. Customer tidak mempunyai akun atau akses login. Lingkup fitur ini meliputi daftar cart, membuat cart sekaligus menambahkan produk awal, melihat detail dan perhitungan nilai, menambahkan produk ke cart aktif, mengubah quantity, menghapus item, menghapus cart permanen, serta melihat Audit Logs.
 
-Cart tidak memproses pembayaran, membuat order, mereservasi stok, atau mengirim pembaruan real-time. Tombol Checkout pada detail cart disediakan sebagai placeholder nonaktif sampai Orders Management dibuat.
+Cart tidak memproses pembayaran, membuat order sendiri, mereservasi stok, atau mengirim pembaruan real-time. Checkout dijalankan oleh Orders Management dari cart aktif.
 
 ## Data customer
 
@@ -20,7 +20,7 @@ Cart tidak memproses pembayaran, membuat order, mereservasi stok, atau mengirim 
 - Setiap cart terhubung ke satu customer dan memiliki status `active` atau `inactive`.
 - Cart baru berstatus `active`. Alur Add to Cart membuat cart baru bersama produk pertama. Dari halaman detail, admin dapat menambahkan produk ke cart aktif yang sama.
 - Cart `inactive` disediakan untuk menandai cart yang checkout-nya berhasil pada Orders Management. Cart Management belum mengubah status menjadi `inactive`.
-- Checkout gagal pada desain alur mendatang berarti cart tidak dapat digunakan lagi; produk perlu dimasukkan ulang ke cart baru. Perilaku status untuk kasus ini dan transisi final akan ditinjau saat Orders Management.
+- Checkout gagal me-rollback order/stok dan mempertahankan cart tetap `active`; admin dapat memperbaiki item dan mencoba kembali.
 - Tidak ada status `abandoned`, retensi otomatis, maupun penghapusan terjadwal.
 - Penghapusan cart adalah hard delete dan turut menghapus semua baris `cart_items`. Audit Log penghapusan tetap disimpan.
 
@@ -42,7 +42,7 @@ Harga produk dianggap belum termasuk pajak. Detail cart menampilkan harga satuan
 
 - Daftar cart menyediakan pencarian nama/email/nomor telepon customer, filter status, pagination, dan tautan ke Audit Logs.
 - Form Add to Cart menyediakan customer selector yang dapat dicari dan detail customer terpilih, serta pilihan produk aktif yang memiliki stok.
-- Detail cart menampilkan customer, status, waktu dibuat/diperbarui, daftar item, quantity, harga terkini, subtotal, pajak, grand total, tombol tambah item, tombol hapus item/cart, checkout placeholder, dan Audit Logs cart tersebut.
+- Detail cart menampilkan customer, status, waktu dibuat/diperbarui, daftar item, quantity, harga terkini, subtotal, pajak, grand total, tombol tambah item, tombol hapus item/cart, checkout, dan Audit Logs cart tersebut.
 - Halaman Audit Logs global mendukung pencarian event, nomor cart, customer, dan produk. Audit juga dapat dilihat pada detail cart selama cart masih ada.
 - Semua halaman mengikuti tema dark/night aplikasi.
 - Semua route memakai autentikasi admin dashboard (`auth`, `active.admin`) dan permission Spatie yang diberikan langsung ke user. Tidak ada autentikasi customer.
@@ -69,8 +69,7 @@ Audit ditulis dalam transaksi bersama perubahan yang dicatat. Record audit tidak
 
 ## Di luar lingkup saat ini
 
-- Proses checkout/order, validasi akhir produk/stok/harga, pajak final, snapshot order, pembayaran, dan perubahan cart menjadi inactive.
-- Aturan lifecycle cart setelah checkout gagal perlu difinalkan pada Orders Management.
+- Tampilan cart menyajikan nilai berjalan; snapshot final, pembayaran, dan pengurangan stok dilakukan oleh Orders Management saat checkout.
 - Broadcast Reverb/WebSocket, abandoned cart, retensi otomatis, dan pengelolaan customer sebagai akun.
 
 ## Riwayat perubahan

@@ -73,7 +73,7 @@ Mengelola data produk yang digunakan dashboard untuk kategori, cart, dan order.
 ## Batasan
 
 - Product Category Management telah menambahkan skema dan relasi many-to-many; aturan lanjutannya ada di dokumentasi fitur kategori.
-- Cart dan Orders Management belum tersedia; integrasi stok, tampilan soft-deleted, dan validasi checkout harus dilanjutkan saat kedua fitur tersebut dikerjakan.
+- Integrasi Cart dan Orders tersedia: cart lama dapat menampilkan produk inactive/soft-deleted; checkout menolak produk tersebut, memvalidasi stok dan harga terkini di bawah row lock, serta mengubah stok melalui `ProductStockService` dalam transaksi order.
 - Produk soft-deleted tidak dihapus permanen melalui UI dan gambar tidak dibuang saat soft delete agar cart/order lama dapat mempertahankan referensinya.
 
 Implementasi selesai dan dijelaskan dalam [dokumentasi teknis Product Management](product-management-technical.md). Product Category Management telah dibuat sebagai fitur terpisah. Fitur berikutnya mengikuti roadmap proyek, yaitu Cart Management.

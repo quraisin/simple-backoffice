@@ -59,7 +59,7 @@ php artisan migrate --seed
 | Product Management | `products.view`, `.create`, `.update`, `.delete`, `.import`, `.export`, `.stock-adjust` |
 | Product Category Management | `product-categories.view`, `.create`, `.update`, `.delete`, `.restore` |
 | Cart Management | `carts.view`, `.create`, `.update`, `.delete` |
-| Orders Management | `orders.view`, `.create`, `.update`, `.delete` |
+| Orders Management | `orders.view`, `.create`, `.update`, `.cancel` |
 
 Admin Management sendiri dilindungi middleware role `super-admin`; permission grup admin-management tersedia sebagai assignment langsung untuk pemakaian authorization berikutnya. Role tidak memberikan permission secara otomatis.
 

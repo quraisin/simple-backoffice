@@ -100,7 +100,7 @@ Service menyediakan kontrak untuk fitur Orders berikutnya:
 - `decreaseForOrderItem($product, $quantity, $orderItemId)` mengurangi stok dan menolak produk inactive/soft-deleted.
 - `restoreForCancelledOrderItem($product, $quantity, $orderItemId)` mengembalikan stok; sumber cancellation idempotent.
 
-Fitur Cart/Orders belum dibuat. Saat fitur tersebut dikembangkan, item cart lama boleh menampilkan produk inactive/soft-deleted, tetapi checkout wajib menolak produk yang inactive atau soft-deleted. Order yang sudah tercatat harus memuat snapshot produk atau memakai relasi `withTrashed()`.
+Cart/Orders terintegrasi. Item cart lama dapat menampilkan produk inactive/soft-deleted, tetapi checkout menolak produk tersebut. Order menyimpan snapshot produk; relasi produk order menggunakan `withTrashed()` dan product ID menjadi nullable bila produk dihapus permanen.
 
 ## Audit
 

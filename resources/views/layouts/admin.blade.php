@@ -97,6 +97,9 @@
             @can('carts.view')
                 <a href="{{ route('carts.index') }}" @class(['active' => request()->routeIs('carts.*')])>Carts</a>
             @endcan
+            @can('orders.view')
+                <a href="{{ route('orders.index') }}" @class(['active' => request()->routeIs('orders.*')])>Orders</a>
+            @endcan
         </nav>
         <div class="account">
             <span>{{ auth()->user()->email }}</span>
@@ -110,6 +113,9 @@
     <main>
         @if (session('status'))
             <div class="flash" role="status">{{ session('status') }}</div>
+        @endif
+        @if (session('error'))
+            <div class="errors" role="alert">{{ session('error') }}</div>
         @endif
         @if ($errors->any())
             <div class="errors" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>

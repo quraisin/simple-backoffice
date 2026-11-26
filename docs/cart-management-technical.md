@@ -6,7 +6,7 @@ Status: Selesai untuk lingkup tahap ini
 
 Cart dikelola dari dashboard oleh admin yang telah login. Customer adalah record kontak, bukan akun yang dapat login. Cart dibuat bersama item awal melalui Add to Cart. Admin dapat mencari cart, melihat rincian dan nilai, menambah item, mengubah quantity, menghapus item/cart, serta melihat Audit Logs.
 
-Cart belum membuat order atau memproses checkout. Tombol Checkout pada detail cart nonaktif. Status `inactive` sudah tersedia di skema untuk integrasi Orders mendatang, tetapi fitur ini hanya membuat cart berstatus `active`.
+Proses checkout terintegrasi dengan Orders Management. Tombol Checkout hanya aktif untuk cart active dan user dengan permission `orders.create`. Checkout sukses membuat order dan menandai cart inactive; kegagalan mempertahankan cart active.
 
 ## Route dan authorization
 
@@ -86,7 +86,7 @@ DELETE `carts.items.destroy` memastikan item bagian dari cart dan cart active. A
 
 Semua event perubahan ditulis pada transaksi perubahan terkait. Audit global dapat dicari berdasarkan event, cart ID, nama customer, atau nama produk menggunakan metadata JSON PostgreSQL. Riwayat cart yang masih ada ditampilkan pada halaman detail; riwayat cart yang telah dihapus tetap terlihat pada halaman global dengan penanda bahwa cart sudah dihapus. Jika user pelaku dihapus permanen, actor menjadi null dan event tetap ada.
 
-Operasi yang gagal tidak menghasilkan event audit karena perubahan terkait dibatalkan/tidak dilakukan. Belum ada event checkout karena proses checkout berada di luar lingkup fitur ini.
+Operasi cart yang gagal tidak menghasilkan event audit karena perubahan terkait dibatalkan/tidak dilakukan. Event checkout dan status order dicatat pada Order Audit Logs.
 
 ## Seeder dan setup database
 
@@ -107,6 +107,6 @@ Kedua migration Cart dan Audit sudah diterapkan pada PostgreSQL lokal dan seeder
 - Layout/navigation: `resources/views/layouts/admin.blade.php`
 - Requirements: `docs/cart-management-requirements.md`
 
-## Di luar implementasi saat ini
+## Integrasi Orders
 
-Orders Management harus menerapkan checkout, validasi final status produk/stok/harga, snapshot transaksi, penetapan order tax, perubahan cart ke `inactive` setelah checkout berhasil, dan perilaku cart bila checkout gagal. Cart saat ini tidak memanggil fungsi checkout.
+`OrderController::checkout` mengunci baris cart. Operasi tambah/hapus item dan update quantity juga mengunci cart sebelum item/produk, sehingga mutasi cart tidak berjalan bersamaan dengan checkout. Order membuat snapshot yang immutable; cart tidak menyimpan snapshot harga dan tetap menampilkan harga produk berjalan.

@@ -18,8 +18,8 @@ Tanggal: 2026-11-26 (Asia/Jakarta)
 2. Admin Management — selesai.
 3. Product Management — selesai.
 4. Product Category Management — selesai.
-5. Cart Management — berikutnya; draft requirement ada di `cart-management-requirements.md`.
-6. Orders Management — menunggu Cart Management.
+5. Cart Management — selesai; requirements dan technical docs final.
+6. Orders Management — selesai; requirements dan technical docs final tersedia.
 
 ## Konteks fitur yang sudah selesai
 
@@ -29,11 +29,11 @@ Tanggal: 2026-11-26 (Asia/Jakarta)
 - Form produk menggunakan searchable tag multi-select kategori, dengan native `<select multiple>` sebagai fallback dan sumber nilai form.
 - Seeder kategori menghasilkan 12 kategori (3 parent + 9 child) dan menautkan produk yang ada ke minimal dua kategori. Migration dan seeder telah dijalankan pada database lokal.
 - Aturan produk untuk Cart/Orders: inactive/soft-deleted product dapat dirender pada cart/order lama, tetapi checkout harus menolak; stok berubah ketika order melalui `ProductStockService`.
-- Tarif pajak 11% belum diputuskan; pembahasannya ditunda ke fitur Cart/Orders.
+- Cart memakai pajak 11%; Orders menyimpan pajak 11% sebagai snapshot transaksi IDR.
 
 ## Lanjutkan dari sini
 
-Baca `cart-management-requirements.md`, minta pengguna melengkapi keputusan yang masih terbuka, dokumentasikan jawabannya, lalu implementasikan Cart Management. Jangan mulai implementasi sampai keputusan requirement yang memengaruhi skema dan alur cart sudah cukup jelas.
+Orders Management selesai. Lanjutkan dari `orders-management-technical.md`; jangan jalankan test suite kecuali pengguna memintanya. Migration dan seeder permission Orders belum dijalankan pada database lokal per pembaruan dokumentasi terakhir.
 
 ## Catatan workspace
 

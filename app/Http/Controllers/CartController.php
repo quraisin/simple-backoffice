@@ -130,7 +130,13 @@ class CartController extends Controller
             'quantity' => ['required', 'integer', 'min:1'],
         ]);
 
-        DB::transaction(fn () => $this->addProduct($cart, (int) $data['product_id'], (int) $data['quantity'], $audit));
+        DB::transaction(function () use ($cart, $data, $audit) {
+            $lockedCart = Cart::query()->whereKey($cart->id)->lockForUpdate()->firstOrFail();
+            if (! $lockedCart->isActive()) {
+                throw ValidationException::withMessages(['cart' => 'Cart tidak aktif dan tidak dapat diubah.']);
+            }
+            $this->addProduct($lockedCart, (int) $data['product_id'], (int) $data['quantity'], $audit);
+        });
 
         return redirect()->route('carts.show', $cart)->with('status', 'Produk berhasil ditambahkan ke cart.');
     }
@@ -138,15 +144,18 @@ class CartController extends Controller
     public function destroyItem(Cart $cart, CartItem $item, CartAuditLogger $audit): RedirectResponse
     {
         abort_unless($item->cart_id === $cart->id, 404);
-        abort_unless($cart->isActive(), 403);
         DB::transaction(function () use ($item, $cart, $audit) {
-            $audit->record($cart, 'cart.item_removed', [
-                'product_id' => $item->product_id,
-                'product_name' => $item->product->name,
-                'quantity' => $item->quantity,
+            $lockedCart = Cart::query()->whereKey($cart->id)->lockForUpdate()->firstOrFail();
+            abort_unless($lockedCart->isActive(), 403);
+            $lockedItem = CartItem::query()->whereKey($item->id)->where('cart_id', $lockedCart->id)->lockForUpdate()->firstOrFail();
+            $product = Product::withTrashed()->findOrFail($lockedItem->product_id);
+            $audit->record($lockedCart, 'cart.item_removed', [
+                'product_id' => $lockedItem->product_id,
+                'product_name' => $product->name,
+                'quantity' => $lockedItem->quantity,
             ]);
-            $item->delete();
-            $cart->touch();
+            $lockedItem->delete();
+            $lockedCart->touch();
         });
 
         return redirect()->route('carts.show', $cart)->with('status', 'Item berhasil dihapus dari cart.');
@@ -160,47 +169,51 @@ class CartController extends Controller
         }
 
         $data = $request->validate(['quantity' => ['required', 'integer', 'min:1']]);
-        $product = $item->product;
         $quantity = (int) $data['quantity'];
-
-        if ($product->trashed() || $product->status !== 'active') {
-            return response()->json(['message' => 'Produk tidak aktif. Hapus item ini dari cart.'], 422);
-        }
-
-        if ($quantity > $item->quantity && $quantity > $product->stock) {
-            return response()->json(['message' => "Quantity melebihi stok tersedia ({$product->stock})."], 422);
-        }
-
-        $before = $item->quantity;
-        DB::transaction(function () use ($item, $quantity, $cart, $audit, $product, $before) {
-            $item->update(['quantity' => $quantity]);
-            $cart->touch();
-            $audit->record($cart, 'cart.item_quantity_updated', [
+        $unitPrice = DB::transaction(function () use ($item, $quantity, $cart, $audit) {
+            $lockedCart = Cart::query()->whereKey($cart->id)->lockForUpdate()->firstOrFail();
+            if (! $lockedCart->isActive()) {
+                throw ValidationException::withMessages(['cart' => 'Cart tidak aktif dan tidak dapat diubah.']);
+            }
+            $lockedItem = CartItem::query()->whereKey($item->id)->where('cart_id', $lockedCart->id)->lockForUpdate()->firstOrFail();
+            $product = Product::withTrashed()->whereKey($lockedItem->product_id)->lockForUpdate()->firstOrFail();
+            if ($product->trashed() || $product->status !== 'active') {
+                throw ValidationException::withMessages(['product' => 'Produk tidak aktif. Hapus item ini dari cart.']);
+            }
+            if ($quantity > $lockedItem->quantity && $quantity > $product->stock) {
+                throw ValidationException::withMessages(['quantity' => "Quantity melebihi stok tersedia ({$product->stock})."]);
+            }
+            $before = $lockedItem->quantity;
+            $lockedItem->update(['quantity' => $quantity]);
+            $lockedCart->touch();
+            $audit->record($lockedCart, 'cart.item_quantity_updated', [
                 'product_id' => $product->id,
                 'product_name' => $product->name,
                 'quantity_before' => $before,
                 'quantity_after' => $quantity,
             ]);
+            return $product->effectivePrice();
         });
 
-        return response()->json(['quantity' => $item->quantity, 'unit_price' => $product->effectivePrice()]);
+        return response()->json(['quantity' => $quantity, 'unit_price' => $unitPrice]);
     }
 
     public function destroy(Cart $cart, CartAuditLogger $audit): RedirectResponse
     {
         DB::transaction(function () use ($cart, $audit) {
-            $cart->load(['customer', 'items.product']);
-            $audit->record($cart, 'cart.deleted', [
-                'customer_id' => $cart->customer_id,
-                'customer_name' => $cart->customer->name,
-                'customer_email' => $cart->customer->email,
-                'items' => $cart->items->map(fn (CartItem $item) => [
+            $lockedCart = Cart::query()->whereKey($cart->id)->lockForUpdate()->firstOrFail();
+            $lockedCart->load(['customer', 'items.product']);
+            $audit->record($lockedCart, 'cart.deleted', [
+                'customer_id' => $lockedCart->customer_id,
+                'customer_name' => $lockedCart->customer->name,
+                'customer_email' => $lockedCart->customer->email,
+                'items' => $lockedCart->items->map(fn (CartItem $item) => [
                     'product_id' => $item->product_id,
                     'product_name' => $item->product->name,
                     'quantity' => $item->quantity,
                 ])->all(),
             ]);
-            $cart->delete();
+            $lockedCart->delete();
         });
 
         return redirect()->route('carts.index')->with('status', 'Cart dan seluruh itemnya dihapus permanen.');

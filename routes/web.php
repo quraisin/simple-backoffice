@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -70,6 +71,7 @@ Route::middleware(['auth', 'active.admin'])->group(function () {
     });
 
     Route::prefix('carts')->name('carts.')->group(function () {
+        Route::post('/{cart}/checkout', [OrderController::class, 'checkout'])->middleware('permission:orders.create')->name('checkout');
         Route::get('/', [CartController::class, 'index'])->middleware('permission:carts.view')->name('index');
         Route::get('/audit', [CartController::class, 'auditIndex'])->middleware('permission:carts.view')->name('audit');
         Route::get('/create', [CartController::class, 'create'])->middleware('permission:carts.create')->name('create');
@@ -80,6 +82,15 @@ Route::middleware(['auth', 'active.admin'])->group(function () {
         Route::patch('/{cart}/items/{item}', [CartController::class, 'updateItem'])->middleware('permission:carts.update')->name('items.update');
         Route::delete('/{cart}/items/{item}', [CartController::class, 'destroyItem'])->middleware('permission:carts.update')->name('items.destroy');
         Route::delete('/{cart}', [CartController::class, 'destroy'])->middleware('permission:carts.delete')->name('destroy');
+    });
+
+    Route::prefix('orders')->name('orders.')->group(function () {
+        Route::get('/', [OrderController::class, 'index'])->middleware('permission:orders.view')->name('index');
+        Route::get('/audit', [OrderController::class, 'auditIndex'])->middleware('permission:orders.view')->name('audit');
+        Route::get('/{order}/invoice', [OrderController::class, 'invoice'])->middleware('permission:orders.view')->name('invoice');
+        Route::get('/{order}', [OrderController::class, 'show'])->middleware('permission:orders.view')->name('show');
+        Route::patch('/{order}/paid', [OrderController::class, 'markPaid'])->middleware('permission:orders.update')->name('paid');
+        Route::patch('/{order}/cancel', [OrderController::class, 'cancel'])->middleware('permission:orders.cancel')->name('cancel');
     });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');

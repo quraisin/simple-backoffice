@@ -74,7 +74,7 @@ class ProductStockService
         });
     }
 
-    public function decreaseForOrderItem(Product $product, int $quantity, int $orderItemId): ProductStockMovement
+    public function decreaseForOrderItem(Product $product, int $quantity, int $orderItemId, ?User $actor = null): ProductStockMovement
     {
         if ($quantity < 1) {
             throw ValidationException::withMessages(['quantity' => 'Jumlah stok harus lebih dari nol.']);
@@ -84,15 +84,15 @@ class ProductStockService
             throw ValidationException::withMessages(['product' => 'Produk tidak tersedia untuk checkout.']);
         }
 
-        return $this->adjust($product, -$quantity, null, 'order_item', $orderItemId, 'Stock reserved for order item');
+        return $this->adjust($product, -$quantity, $actor, 'order_item', $orderItemId, 'Stock reserved for order item');
     }
 
-    public function restoreForCancelledOrderItem(Product $product, int $quantity, int $orderItemId): ProductStockMovement
+    public function restoreForCancelledOrderItem(Product $product, int $quantity, int $orderItemId, ?User $actor = null): ProductStockMovement
     {
         if ($quantity < 1) {
             throw ValidationException::withMessages(['quantity' => 'Jumlah stok harus lebih dari nol.']);
         }
 
-        return $this->adjust($product, $quantity, null, 'order_item_cancelled', $orderItemId, 'Stock restored after order cancellation');
+        return $this->adjust($product, $quantity, $actor, 'order_item_cancelled', $orderItemId, 'Stock restored after order cancellation');
     }
 }
