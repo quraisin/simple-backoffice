@@ -68,6 +68,7 @@
         .detail-value { color: #e1e9e4; font-size: 14px; overflow-wrap: anywhere; }
         .section-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 17px; }
         .pagination { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-top: 17px; color: #92a097; font-size: 12px; }
+        .site-footer { padding: 18px 20px; border-top: 1px solid #283831; color: #819087; text-align: center; font-size: 12px; }
         .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 18px; background: #000a; }
         .modal { width: min(100%, 480px); padding: 24px; border: 1px solid #394b41; border-radius: 14px; background: #151f1a; box-shadow: 0 25px 80px #0009; }
         .modal h2 { margin-bottom: 9px; }
@@ -122,5 +123,8 @@
         @endif
         @yield('content')
     </main>
+    <footer class="site-footer">
+        © {{ date('Y') }} QuraisEnterprise. Hak cipta sepenuhnya dimiliki oleh QuraisEnterprise.
+    </footer>
 </body>
 </html>
