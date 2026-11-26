@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable(['sku', 'name', 'slug', 'description', 'price', 'promo_price', 'stock', 'status'])]
@@ -34,6 +35,11 @@ class Product extends Model
     public function audits(): HasMany
     {
         return $this->hasMany(ProductAudit::class)->latest();
+    }
+
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(ProductCategory::class, 'product_category')->withTimestamps();
     }
 
     public function primaryImage(): ?ProductImage

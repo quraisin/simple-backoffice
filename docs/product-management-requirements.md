@@ -12,13 +12,13 @@ Mengelola data produk yang digunakan dashboard untuk kategori, cart, dan order.
 - Stack: Laravel 13, PHP 8.3, PostgreSQL, Blade/Livewire, Reverb/WebSocket, Spatie Laravel Permission.
 - Tampilan menggunakan tema dark/night.
 - Permission produk disimpan langsung pada user melalui Spatie Laravel Permission.
-- Product Category Management menjadi fitur berikutnya setelah Product Management.
+- Product Category Management mengikuti Product Management pada roadmap dan memiliki dokumentasi requirement/teknis tersendiri.
 
 ## Keputusan requirement
 
 ### Data produk
 
-- Field wajib: SKU, nama, slug, harga, status, dan stok. Kategori bersifat opsional selama Product Category Management belum selesai.
+- Field wajib: SKU, nama, slug, harga, status, dan stok. Kategori bersifat opsional.
 - Nama, SKU, dan slug unik.
 - SKU rekomendasi yang dipakai: `PRD-000001` — prefix `PRD-` diikuti sequence numerik minimal enam digit, diturunkan dari ID produk, dibuat otomatis, dan tidak berubah. SKU unik yang diberikan saat import tetap dapat digunakan.
 - Produk tahap pertama adalah produk sederhana, tanpa variasi.
@@ -42,8 +42,8 @@ Mengelola data produk yang digunakan dashboard untuk kategori, cart, dan order.
 
 ### Kategori
 
-- Produk akan memiliki relasi many-to-many dengan Product Category setelah modul tersebut dibuat.
-- Sebelum modul kategori tersedia, produk dapat dibuat dan diaktifkan tanpa kategori.
+- Integrasi relasi many-to-many dengan Product Category Management dijelaskan pada [requirements Product Category Management](product-category-management-requirements.md).
+- Produk dapat dibuat dan diaktifkan tanpa kategori.
 
 ### Gambar produk
 
@@ -72,11 +72,11 @@ Mengelola data produk yang digunakan dashboard untuk kategori, cart, dan order.
 
 ## Batasan
 
-- Skema dan relasi Product Category belum dibuat; integrasi many-to-many akan ditambahkan saat Product Category Management.
+- Product Category Management telah menambahkan skema dan relasi many-to-many; aturan lanjutannya ada di dokumentasi fitur kategori.
 - Cart dan Orders Management belum tersedia; integrasi stok, tampilan soft-deleted, dan validasi checkout harus dilanjutkan saat kedua fitur tersebut dikerjakan.
 - Produk soft-deleted tidak dihapus permanen melalui UI dan gambar tidak dibuang saat soft delete agar cart/order lama dapat mempertahankan referensinya.
 
-Implementasi selesai dan dijelaskan dalam [dokumentasi teknis Product Management](product-management-technical.md). Fitur berikutnya mengikuti roadmap proyek, yaitu Product Category Management.
+Implementasi selesai dan dijelaskan dalam [dokumentasi teknis Product Management](product-management-technical.md). Product Category Management telah dibuat sebagai fitur terpisah. Fitur berikutnya mengikuti roadmap proyek, yaitu Cart Management.
 
 ## Riwayat perubahan
 

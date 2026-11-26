@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\AdminManagementController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductCategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -53,6 +54,18 @@ Route::middleware(['auth', 'active.admin'])->group(function () {
         Route::post('/{product}/duplicate', [ProductController::class, 'duplicate'])->middleware('permission:products.create')->name('duplicate');
         Route::delete('/{product}/destroy', [ProductController::class, 'destroy'])->middleware('permission:products.delete')->name('destroy');
         Route::patch('/{product}/restore', [ProductController::class, 'restore'])->middleware('permission:products.update')->name('restore');
+    });
+
+    Route::prefix('product-categories')->name('product-categories.')->group(function () {
+        Route::get('/', [ProductCategoryController::class, 'index'])->middleware('permission:product-categories.view')->name('index');
+        Route::get('/create', [ProductCategoryController::class, 'create'])->middleware('permission:product-categories.create')->name('create');
+        Route::post('/', [ProductCategoryController::class, 'store'])->middleware('permission:product-categories.create')->name('store');
+        Route::get('/audit', [ProductCategoryController::class, 'audits'])->middleware('permission:product-categories.view')->name('audit');
+        Route::get('/{productCategory}', [ProductCategoryController::class, 'show'])->middleware('permission:product-categories.view')->withTrashed()->name('show');
+        Route::get('/{productCategory}/edit', [ProductCategoryController::class, 'edit'])->middleware('permission:product-categories.update')->name('edit');
+        Route::put('/{productCategory}', [ProductCategoryController::class, 'update'])->middleware('permission:product-categories.update')->name('update');
+        Route::delete('/{productCategory}/destroy', [ProductCategoryController::class, 'destroy'])->middleware('permission:product-categories.delete')->name('destroy');
+        Route::patch('/{productCategory}/restore', [ProductCategoryController::class, 'restore'])->middleware('permission:product-categories.restore')->name('restore');
     });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');

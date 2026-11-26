@@ -90,6 +90,9 @@
             @can('products.view')
                 <a href="{{ route('products.index') }}" @class(['active' => request()->routeIs('products.*')])>Products</a>
             @endcan
+            @can('product-categories.view')
+                <a href="{{ route('product-categories.index') }}" @class(['active' => request()->routeIs('product-categories.*')])>Product Categories</a>
+            @endcan
         </nav>
         <div class="account">
             <span>{{ auth()->user()->email }}</span>

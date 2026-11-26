@@ -38,6 +38,7 @@ class PermissionCatalog
                 'product-categories.create' => 'Tambah kategori',
                 'product-categories.update' => 'Ubah kategori',
                 'product-categories.delete' => 'Hapus kategori',
+                'product-categories.restore' => 'Pulihkan kategori',
             ],
             'Cart Management' => [
                 'carts.view' => 'Lihat cart',

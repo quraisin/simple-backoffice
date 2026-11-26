@@ -51,7 +51,15 @@
                 <div><div class="detail-label">Status</div><div class="detail-value"><span class="badge {{ $product->status === 'active' && ! $product->trashed() ? 'active' : 'inactive' }}">{{ $product->status === 'active' ? 'Aktif' : 'Nonaktif' }}</span></div></div>
                 <div><div class="detail-label">Dibuat</div><div class="detail-value">{{ $product->created_at->format('d M Y H:i') }}</div></div>
                 <div style="grid-column:1/-1"><div class="detail-label">Deskripsi</div><div class="detail-value">{{ $product->description ?: '—' }}</div></div>
-                <div style="grid-column:1/-1"><div class="detail-label">Kategori</div><div class="detail-value muted">Kategori dapat ditetapkan setelah Product Category Management tersedia.</div></div>
+                @can('product-categories.view')
+                    <div style="grid-column:1/-1"><div class="detail-label">Kategori</div><div class="detail-value">
+                        @forelse ($product->categories as $category)
+                            <a class="badge" href="{{ route('product-categories.show', $category) }}">{{ $category->parent ? $category->parent->name.' / ' : '' }}{{ $category->name }}</a>
+                        @empty
+                            <span class="muted">Belum ada kategori.</span>
+                        @endforelse
+                    </div></div>
+                @endcan
             </div>
         </div>
     </section>

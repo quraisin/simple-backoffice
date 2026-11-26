@@ -25,8 +25,8 @@ Urutan berikut menjadi roadmap implementasi. Setiap fitur dimulai setelah requir
 | 1 | [Authentication dan Authorization](authentication-authorization-requirements.md) | Selesai |
 | 2 | [Admin Management](admin-management-requirements.md) | Selesai |
 | 3 | [Product Management](product-management-requirements.md) | Selesai |
-| 4 | Product Category Management | Berikutnya |
-| 5 | Cart Management | Menunggu |
+| 4 | [Product Category Management](product-category-management-requirements.md) | Selesai |
+| 5 | Cart Management | Berikutnya |
 | 6 | Orders Management | Menunggu |
 
 Role dan permission dikelola sebagai bagian dari authorization dan Admin Management; permission diberikan langsung kepada user, bukan kepada role.
@@ -57,3 +57,5 @@ Detail requirement Authentication dan Authorization berada di [authentication-au
 ## Riwayat perubahan
 
 - 2026-11-25: Baseline requirement proyek dicatat dari arahan awal. Roadmap mengikuti urutan enam fitur yang ditentukan; Product Management menjadi fitur berikutnya setelah Authentication, Authorization, dan Admin Management.
+- 2026-11-25: Product Category Management dimulai; draft requirements dibuat dan menunggu keputusan pengguna sebelum implementasi.
+- 2026-11-26: Product Category Management selesai; roadmap berlanjut ke Cart Management.

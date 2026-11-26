@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\ProductAudit;
 use App\Models\ProductImage;
 use App\Models\ProductStockMovement;
 use App\Services\ProductAuditLogger;
+use App\Services\ProductCategoryAuditLogger;
 use App\Services\ProductStockService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -54,18 +56,28 @@ class ProductController extends Controller
 
     public function create(): View
     {
-        return view('products.create');
+        return view('products.create', ['categories' => $this->categoryOptions()]);
     }
 
-    public function store(Request $request, ProductAuditLogger $audit): RedirectResponse
+    public function store(Request $request, ProductAuditLogger $audit, ProductCategoryAuditLogger $categoryAudit): RedirectResponse
     {
         $data = $this->validatedProduct($request, creating: true);
+        $categoryIds = $this->validatedCategoryIds($request);
         $gallery = $request->file('gallery_images', []);
 
-        $product = DB::transaction(function () use ($data, $request, $gallery, $audit) {
+        $product = DB::transaction(function () use ($data, $categoryIds, $request, $gallery, $audit, $categoryAudit) {
             $product = $this->createProductRecord($data);
             $product->update(['sku' => $data['sku'] ?: $this->skuFor($product->id)]);
             $this->storeImages($product, $request->file('primary_image'), $gallery);
+            if ($categoryIds !== null) {
+                $product->categories()->sync($categoryIds);
+                if ($categoryIds !== []) {
+                    $audit->record($product, 'product.categories_updated', ['before' => [], 'after' => $categoryIds]);
+                    foreach (ProductCategory::whereIn('id', $categoryIds)->get() as $category) {
+                        $categoryAudit->record($category, 'product-category.products_updated', ['product_id' => $product->id, 'change' => 'attached']);
+                    }
+                }
+            }
             $audit->record($product, 'product.created', $this->snapshot($product));
 
             return $product;
@@ -76,7 +88,7 @@ class ProductController extends Controller
 
     public function show(Product $product): View
     {
-        $product->load('images');
+        $product->load(['images', 'categories.parent']);
 
         return view('products.show', [
             'product' => $product,
@@ -87,14 +99,15 @@ class ProductController extends Controller
 
     public function edit(Product $product): View
     {
-        $product->load('images');
+        $product->load(['images', 'categories']);
 
-        return view('products.edit', compact('product'));
+        return view('products.edit', ['product' => $product, 'categories' => $this->categoryOptions()]);
     }
 
-    public function update(Request $request, Product $product, ProductAuditLogger $audit): RedirectResponse
+    public function update(Request $request, Product $product, ProductAuditLogger $audit, ProductCategoryAuditLogger $categoryAudit): RedirectResponse
     {
         $data = $this->validatedProduct($request, $product);
+        $categoryIds = $this->validatedCategoryIds($request);
         $galleryFiles = $request->file('gallery_images', []);
         $removeIds = $request->input('remove_gallery_ids', []);
         $galleryCount = $product->images()->where('role', 'gallery')->count();
@@ -109,7 +122,8 @@ class ProductController extends Controller
 
         $before = $this->snapshot($product->load('images'));
 
-        DB::transaction(function () use ($data, $product, $request, $galleryFiles, $removeIds, $audit, $before) {
+        DB::transaction(function () use ($data, $categoryIds, $product, $request, $galleryFiles, $removeIds, $audit, $categoryAudit, $before) {
+            $beforeCategoryIds = $categoryIds !== null ? $product->categories()->pluck('product_categories.id')->all() : null;
             $product->update([
                 'sku' => $data['sku'] ?: $product->sku,
                 'name' => $data['name'],
@@ -130,6 +144,30 @@ class ProductController extends Controller
 
             if ($galleryFiles !== []) {
                 $this->storeImages($product, null, $galleryFiles);
+            }
+
+            if ($categoryIds !== null) {
+                $product->categories()->sync($categoryIds);
+                sort($beforeCategoryIds);
+                $afterCategoryIds = $categoryIds;
+                sort($afterCategoryIds);
+                if ($beforeCategoryIds !== $afterCategoryIds) {
+                    $audit->record($product, 'product.categories_updated', ['before' => $beforeCategoryIds, 'after' => $afterCategoryIds]);
+
+                    foreach (array_diff($beforeCategoryIds, $afterCategoryIds) as $categoryId) {
+                        $category = ProductCategory::find($categoryId);
+                        if ($category) {
+                            $categoryAudit->record($category, 'product-category.products_updated', ['product_id' => $product->id, 'change' => 'detached']);
+                        }
+                    }
+
+                    foreach (array_diff($afterCategoryIds, $beforeCategoryIds) as $categoryId) {
+                        $category = ProductCategory::find($categoryId);
+                        if ($category) {
+                            $categoryAudit->record($category, 'product-category.products_updated', ['product_id' => $product->id, 'change' => 'attached']);
+                        }
+                    }
+                }
             }
 
             $after = $this->snapshot($product->fresh('images'));
@@ -179,9 +217,9 @@ class ProductController extends Controller
         return back()->with('status', 'Stok berhasil diperbarui.');
     }
 
-    public function duplicate(Product $product, ProductAuditLogger $audit): RedirectResponse
+    public function duplicate(Product $product, ProductAuditLogger $audit, ProductCategoryAuditLogger $categoryAudit): RedirectResponse
     {
-        $copy = DB::transaction(function () use ($product, $audit) {
+        $copy = DB::transaction(function () use ($product, $audit, $categoryAudit) {
             $copyName = $this->uniqueCopyName($product->name);
             $copy = $this->createProductRecord([
                 'name' => $copyName,
@@ -200,6 +238,12 @@ class ProductController extends Controller
                     'role' => $image->role,
                     'sort_order' => $image->sort_order,
                 ]);
+            }
+
+            $categoryIds = $product->categories()->pluck('product_categories.id')->all();
+            $copy->categories()->sync($categoryIds);
+            foreach (ProductCategory::whereIn('id', $categoryIds)->get() as $category) {
+                $categoryAudit->record($category, 'product-category.products_updated', ['product_id' => $copy->id, 'change' => 'attached', 'source' => 'product_duplicated']);
             }
 
             $audit->record($copy, 'product.duplicated', ['source_product_id' => $product->id]);
@@ -376,6 +420,37 @@ class ProductController extends Controller
         }
 
         return $data;
+    }
+
+    /** @return array<int, int>|null Null means the current user cannot manage category relations. */
+    private function validatedCategoryIds(Request $request): ?array
+    {
+        if (! $request->user()?->can('product-categories.view')) {
+            if ($request->exists('categories')) {
+                abort(403);
+            }
+
+            return null;
+        }
+
+        $data = $request->validate([
+            'categories' => ['sometimes', 'array'],
+            'categories.*' => [
+                'integer',
+                Rule::exists('product_categories', 'id')->whereNull('deleted_at'),
+            ],
+        ]);
+
+        return array_map('intval', $data['categories'] ?? []);
+    }
+
+    private function categoryOptions()
+    {
+        if (! auth()->user()?->can('product-categories.view')) {
+            return collect();
+        }
+
+        return ProductCategory::query()->with('children')->whereNull('parent_id')->orderBy('name')->get();
     }
 
     private function createProductRecord(array $data): Product

@@ -6,7 +6,7 @@ Status: Selesai — dokumentasi implementasi final
 
 Product Management menyediakan daftar, detail, create/update, soft delete/restore, status aktif/nonaktif, duplikasi, CSV import/export, gambar produk, penyesuaian stok, audit log, dan permission langsung pada user. UI memakai Blade server-rendered dengan layout dark/night.
 
-Produk tidak memerlukan kategori pada tahap ini. Relasi many-to-many baru dibuat saat Product Category Management. Pajak 11% juga belum dihitung atau disimpan dalam Product Management; penerapannya diputuskan pada tahap Cart/Orders.
+Relasi many-to-many dengan Product Category Management tersedia; kategori tetap opsional dan dikelola melalui searchable tag multi-select pada form create/update produk jika user memiliki permission kategori. Detailnya ada di [dokumentasi teknis Product Category Management](product-category-management-technical.md). Pajak 11% belum dihitung atau disimpan pada Product Management; penerapannya diputuskan pada tahap Cart/Orders.
 
 ## Route dan authorization
 
@@ -61,6 +61,7 @@ php artisan storage:link
 - Produk baru default `inactive`, status hanya `active` atau `inactive`.
 - Stok awal saat create adalah 0. Stok awal pada CSV dicatat sebagai pergerakan masuk.
 - Duplikasi menyalin detail dan referensi gambar, tetapi membuat SKU baru, nama/slug unik, status `inactive`, dan stok 0.
+- Duplikasi juga menyalin relasi kategori aktif.
 - Delete adalah soft delete. Gambar dan riwayat tidak dihapus. Detail produk tetap dapat dibuka dan produk dapat dipulihkan.
 
 ## Daftar dan CSV
