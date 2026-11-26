@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="color-scheme" content="dark">
     <title>@yield('title', 'Admin') · {{ config('app.name', 'Backoffice') }}</title>
     <style>
@@ -92,6 +93,9 @@
             @endcan
             @can('product-categories.view')
                 <a href="{{ route('product-categories.index') }}" @class(['active' => request()->routeIs('product-categories.*')])>Product Categories</a>
+            @endcan
+            @can('carts.view')
+                <a href="{{ route('carts.index') }}" @class(['active' => request()->routeIs('carts.*')])>Carts</a>
             @endcan
         </nav>
         <div class="account">

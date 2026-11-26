@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminManagementController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductCategoryController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -66,6 +67,19 @@ Route::middleware(['auth', 'active.admin'])->group(function () {
         Route::put('/{productCategory}', [ProductCategoryController::class, 'update'])->middleware('permission:product-categories.update')->name('update');
         Route::delete('/{productCategory}/destroy', [ProductCategoryController::class, 'destroy'])->middleware('permission:product-categories.delete')->name('destroy');
         Route::patch('/{productCategory}/restore', [ProductCategoryController::class, 'restore'])->middleware('permission:product-categories.restore')->name('restore');
+    });
+
+    Route::prefix('carts')->name('carts.')->group(function () {
+        Route::get('/', [CartController::class, 'index'])->middleware('permission:carts.view')->name('index');
+        Route::get('/audit', [CartController::class, 'auditIndex'])->middleware('permission:carts.view')->name('audit');
+        Route::get('/create', [CartController::class, 'create'])->middleware('permission:carts.create')->name('create');
+        Route::post('/', [CartController::class, 'store'])->middleware('permission:carts.create')->name('store');
+        Route::get('/{cart}', [CartController::class, 'show'])->middleware('permission:carts.view')->name('show');
+        Route::get('/{cart}/items/create', [CartController::class, 'createItem'])->middleware('permission:carts.create')->name('items.create');
+        Route::post('/{cart}/items', [CartController::class, 'storeItem'])->middleware('permission:carts.create')->name('items.store');
+        Route::patch('/{cart}/items/{item}', [CartController::class, 'updateItem'])->middleware('permission:carts.update')->name('items.update');
+        Route::delete('/{cart}/items/{item}', [CartController::class, 'destroyItem'])->middleware('permission:carts.update')->name('items.destroy');
+        Route::delete('/{cart}', [CartController::class, 'destroy'])->middleware('permission:carts.delete')->name('destroy');
     });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
