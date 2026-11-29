@@ -14,6 +14,8 @@ Mengelola transaksi yang dibuat dari cart pada dashboard backoffice. Order menyi
 - Produk inactive/soft-deleted dapat ditampilkan dalam order lama, tetapi checkout harus menolaknya.
 - Stok hanya berubah melalui `ProductStockService::decreaseForOrderItem` saat checkout dan `restoreForCancelledOrderItem` saat pembatalan.
 - Snapshot order/item bersifat immutable. Test suite tidak dijalankan kecuali pengguna memintanya.
+- Data master customer dikelola melalui [Customer Management](customer-management-requirements.md); perubahan master tidak mengubah snapshot customer pada order lama.
+- Detail customer menyediakan tab riwayat order yang menampilkan transaksi berdasarkan relasi customer, termasuk transaksi soft-deleted. Akses detail order dari tab tetap memerlukan `orders.view`.
 
 ## Checkout
 
@@ -54,3 +56,4 @@ Audit permanen mencatat event order dibuat, dibayar, dan dibatalkan beserta acto
 - 2026-11-26: Alasan pembatalan ditambahkan sebagai input opsional dan disimpan pada audit order.
 - 2026-11-26: UI pembatalan memakai modal di baris aksi detail order, dengan alasan opsional.
 - 2026-11-26: Pengguna menyatakan Orders Management selesai.
+- 2026-11-30: Integrasi Customer Management menambahkan riwayat order pada detail customer, termasuk transaksi soft-deleted.

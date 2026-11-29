@@ -15,7 +15,7 @@ Seluruh route berada dalam middleware `auth` dan `active.admin`; permission Spat
 | `carts.checkout` | POST `/carts/{cart}/checkout` | `orders.create` | Checkout cart aktif |
 | `orders.index` | GET `/orders` | `orders.view` | Cari/filter daftar |
 | `orders.audit` | GET `/orders/audit` | `orders.view` | Audit global |
-| `orders.show` | GET `/orders/{order}` | `orders.view` | Detail/snapshot/audit |
+| `orders.show` | GET `/orders/{order}` | `orders.view` | Detail/snapshot/audit, termasuk order soft-deleted untuk riwayat customer |
 | `orders.invoice` | GET `/orders/{order}/invoice` | `orders.view` | Invoice cetak |
 | `orders.paid` | PATCH `/orders/{order}/paid` | `orders.update` | Catat pembayaran transfer |
 | `orders.cancel` | PATCH `/orders/{order}/cancel` | `orders.cancel` | Batalkan dan pulihkan stok |
@@ -52,6 +52,8 @@ Daftar order mencari nomor/nama/email/telepon customer, memfilter status dan tan
 
 Audit `order.created`, `order.paid`, dan `order.cancelled` menyimpan actor, referensi nomor order, timestamp, status transisi, snapshot item/total, dan detail pembayaran bila relevan. Alasan pembatalan opsional (maksimal 2.000 karakter) disimpan di metadata event `order.cancelled`. Audit global mencari event, nomor order, maupun metadata JSON. Audit stock terpisah tetap tersedia melalui Product Audit.
 
+Customer detail menampilkan riwayat order berdasarkan `customer_id`, termasuk order soft-deleted. Route `orders.show` memakai route binding `withTrashed()` agar tautan detail dari riwayat tetap dapat dibuka; akses tetap memerlukan `orders.view`.
+
 ## File utama
 
 - Routes: `routes/web.php`
@@ -65,4 +67,4 @@ Audit `order.created`, `order.paid`, dan `order.cancelled` menyimpan actor, refe
 
 ## Setup dan batasan
 
-Migration Orders dan permission Orders belum diterapkan pada database lokal saat dokumentasi ini diperbarui. Jalankan `php artisan migrate` dan `php artisan db:seed` sebelum menggunakan fitur pada database tersebut. Tidak ada payment gateway, export CSV, edit snapshot, UI penghapusan, atau broadcast Reverb dalam lingkup selesai ini. Test suite tidak dijalankan.
+Jalankan `php artisan migrate` dan `php artisan db:seed` pada environment baru untuk menyiapkan skema dan permission Orders. Tidak ada payment gateway, export CSV, edit snapshot, UI penghapusan, atau broadcast Reverb dalam lingkup selesai ini. Test suite tidak dijalankan.

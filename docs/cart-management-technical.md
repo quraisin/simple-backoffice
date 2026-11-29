@@ -31,7 +31,7 @@ Semua route berada pada grup middleware `auth` dan `active.admin` di `routes/web
 
 Migration `2026_11_26_150000_create_carts_tables` membuat:
 
-- `customers`: `name`, `email`, `phone_number`, timestamps, `deleted_at`. Email diindeks namun tidak unik.
+- `customers`: `name`, `email`, `phone_number`, timestamps, `deleted_at`. Migration Customer Management `2026_11_30_110000_make_customer_email_unique.php` mengubah indeks email menjadi unique, termasuk customer soft-deleted.
 - `carts`: `customer_id`, `status` (`active` default, atau `inactive`), timestamps. Foreign key customer memakai `restrictOnDelete`; customer cart yang ada tidak dapat dihapus permanen selama masih direferensikan, tetapi soft delete customer diperbolehkan.
 - `cart_items`: `cart_id`, `product_id`, unsigned integer `quantity`, timestamps. Constraint unik `(cart_id, product_id)` mencegah duplikasi. Cart menghapus item dengan cascade; hard delete produk ditolak selama masih direferensikan.
 
@@ -90,7 +90,7 @@ Operasi cart yang gagal tidak menghasilkan event audit karena perubahan terkait 
 
 ## Seeder dan setup database
 
-`CustomerSeeder` membuat/memperbarui sepuluh customer. Email menggunakan `customer1@example.test` sampai `customer10@example.test` sebagai kunci idempotensi; nama dan nomor telepon dibuat acak setiap kali seeder berjalan. `DatabaseSeeder` memanggil `CustomerSeeder`, memastikan katalog permission tersedia, dan memberikan permission Cart kepada super-admin.
+`CustomerSeeder` membuat/memperbarui sepuluh customer. Email menggunakan `customer1@example.test` sampai `customer10@example.test` sebagai kunci idempotensi; nama dan nomor telepon dibuat acak setiap kali seeder berjalan. Pengelolaan data customer tersedia di [Customer Management](customer-management-technical.md). `DatabaseSeeder` memanggil `CustomerSeeder`, memastikan katalog permission tersedia, dan memberikan permission Cart kepada super-admin.
 
 Kedua migration Cart dan Audit sudah diterapkan pada PostgreSQL lokal dan seeder customer sudah dijalankan.
 

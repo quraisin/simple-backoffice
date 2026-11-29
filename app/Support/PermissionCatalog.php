@@ -46,6 +46,13 @@ class PermissionCatalog
                 'carts.update' => 'Ubah cart',
                 'carts.delete' => 'Hapus cart',
             ],
+            'Customer Management' => [
+                'customers.view' => 'Lihat customer',
+                'customers.create' => 'Tambah customer',
+                'customers.update' => 'Ubah customer',
+                'customers.delete' => 'Hapus customer',
+                'customers.restore' => 'Pulihkan customer',
+            ],
             'Orders Management' => [
                 'orders.view' => 'Lihat order',
                 'orders.create' => 'Tambah order',

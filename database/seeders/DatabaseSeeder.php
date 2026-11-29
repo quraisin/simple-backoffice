@@ -66,6 +66,13 @@ class DatabaseSeeder extends Seeder
         $superAdmin->givePermissionTo(
             Permission::query()
                 ->where('guard_name', 'web')
+                ->whereIn('name', array_filter(PermissionCatalog::names(), fn (string $name) => str_starts_with($name, 'customers.')))
+                ->get(),
+        );
+
+        $superAdmin->givePermissionTo(
+            Permission::query()
+                ->where('guard_name', 'web')
                 ->whereIn('name', array_filter(PermissionCatalog::names(), fn (string $name) => str_starts_with($name, 'orders.')))
                 ->get(),
         );

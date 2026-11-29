@@ -16,4 +16,14 @@ class Customer extends Model
     {
         return $this->hasMany(Cart::class);
     }
+
+    public function audits(): HasMany
+    {
+        return $this->hasMany(CustomerAudit::class)->latest();
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class)->withTrashed();
+    }
 }

@@ -98,6 +98,9 @@
             @can('carts.view')
                 <a href="{{ route('carts.index') }}" @class(['active' => request()->routeIs('carts.*')])>Carts</a>
             @endcan
+            @can('customers.view')
+                <a href="{{ route('customers.index') }}" @class(['active' => request()->routeIs('customers.*')])>Customers</a>
+            @endcan
             @can('orders.view')
                 <a href="{{ route('orders.index') }}" @class(['active' => request()->routeIs('orders.*')])>Orders</a>
             @endcan

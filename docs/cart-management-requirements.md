@@ -10,7 +10,7 @@ Cart tidak memproses pembayaran, membuat order sendiri, mereservasi stok, atau m
 
 ## Data customer
 
-- Tabel `customers` menyimpan `name`, `email`, `phone_number`, `created_at`, `updated_at`, dan `deleted_at`.
+- Tabel `customers` menyimpan `name`, `email`, `phone_number`, `created_at`, `updated_at`, dan `deleted_at`. Email unik dan customer dikelola melalui [Customer Management](customer-management-requirements.md).
 - Customer menggunakan soft delete. Customer adalah data kontak/pemilik cart, bukan user autentikasi.
 - Seeder membuat sepuluh customer contoh dengan nama dan nomor telepon acak. Email contoh deterministik agar seeding dapat dijalankan ulang tanpa membuat duplikat.
 - Form Add to Cart hanya menawarkan customer yang belum dihapus. Cart lama tetap dapat menampilkan customer yang sudah di-soft-delete.

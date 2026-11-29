@@ -1,6 +1,6 @@
 # Session Handoff — Simple Backoffice
 
-Tanggal: 2026-11-26 (Asia/Jakarta)
+Tanggal pembaruan: 2026-11-30 (Asia/Jakarta)
 
 ## Instruksi kerja proyek
 
@@ -18,8 +18,10 @@ Tanggal: 2026-11-26 (Asia/Jakarta)
 2. Admin Management — selesai.
 3. Product Management — selesai.
 4. Product Category Management — selesai.
-5. Cart Management — selesai; requirements dan technical docs final.
-6. Orders Management — selesai; requirements dan technical docs final tersedia.
+5. Customer Management — selesai; requirements dan technical docs tersedia. Customer detail memiliki tab Cart, Riwayat order, dan Audit; daftar diurutkan dari customer terbaru.
+6. Cart Management — selesai; requirements dan technical docs final.
+7. Orders Management — selesai; requirements dan technical docs final tersedia.
+8. Dashboard Features — selesai; requirements dan technical docs tersedia.
 
 ## Konteks fitur yang sudah selesai
 
@@ -33,7 +35,7 @@ Tanggal: 2026-11-26 (Asia/Jakarta)
 
 ## Lanjutkan dari sini
 
-Orders Management selesai. Lanjutkan dari `orders-management-technical.md`; jangan jalankan test suite kecuali pengguna memintanya. Migration dan seeder permission Orders belum dijalankan pada database lokal per pembaruan dokumentasi terakhir.
+Semua fitur roadmap yang tercantum telah selesai. Customer Management merupakan modul master kontak untuk Cart dan Orders. Lihat `customer-management-requirements.md` dan `customer-management-technical.md` untuk detail terbaru; jangan jalankan test suite kecuali pengguna memintanya.
 
 ## Catatan workspace
 

@@ -8,6 +8,7 @@ use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CustomerController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -85,11 +86,23 @@ Route::middleware(['auth', 'active.admin'])->group(function () {
         Route::delete('/{cart}', [CartController::class, 'destroy'])->middleware('permission:carts.delete')->name('destroy');
     });
 
+    Route::prefix('customers')->name('customers.')->group(function () {
+        Route::get('/', [CustomerController::class, 'index'])->middleware('permission:customers.view')->name('index');
+        Route::get('/create', [CustomerController::class, 'create'])->middleware('permission:customers.create')->name('create');
+        Route::post('/', [CustomerController::class, 'store'])->middleware('permission:customers.create')->name('store');
+        Route::get('/audit', [CustomerController::class, 'audits'])->middleware('permission:customers.view')->name('audit');
+        Route::get('/{customer}', [CustomerController::class, 'show'])->middleware('permission:customers.view')->withTrashed()->name('show');
+        Route::get('/{customer}/edit', [CustomerController::class, 'edit'])->middleware('permission:customers.update')->name('edit');
+        Route::put('/{customer}', [CustomerController::class, 'update'])->middleware('permission:customers.update')->name('update');
+        Route::delete('/{customer}/destroy', [CustomerController::class, 'destroy'])->middleware('permission:customers.delete')->name('destroy');
+        Route::patch('/{customer}/restore', [CustomerController::class, 'restore'])->middleware('permission:customers.restore')->name('restore');
+    });
+
     Route::prefix('orders')->name('orders.')->group(function () {
         Route::get('/', [OrderController::class, 'index'])->middleware('permission:orders.view')->name('index');
         Route::get('/audit', [OrderController::class, 'auditIndex'])->middleware('permission:orders.view')->name('audit');
         Route::get('/{order}/invoice', [OrderController::class, 'invoice'])->middleware('permission:orders.view')->name('invoice');
-        Route::get('/{order}', [OrderController::class, 'show'])->middleware('permission:orders.view')->name('show');
+        Route::get('/{order}', [OrderController::class, 'show'])->middleware('permission:orders.view')->withTrashed()->name('show');
         Route::patch('/{order}/paid', [OrderController::class, 'markPaid'])->middleware('permission:orders.update')->name('paid');
         Route::patch('/{order}/cancel', [OrderController::class, 'cancel'])->middleware('permission:orders.cancel')->name('cancel');
     });
