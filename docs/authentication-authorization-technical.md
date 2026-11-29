@@ -48,7 +48,7 @@ php artisan migrate --seed
 ## Tampilan
 
 - `resources/views/auth/login.blade.php` berisi tampilan login dark/night responsif tanpa ketergantungan asset build.
-- `resources/views/dashboard.blade.php` berisi landing dark/night sederhana yang dilindungi middleware.
+- `resources/views/dashboard.blade.php` merender dashboard operasional dark/night. Detail fitur dan agregasinya dijelaskan di [Dashboard Features — Technical Documentation](dashboard-features-technical.md).
 - Halaman starter `welcome.blade.php` dihapus dan root diarahkan sesuai status autentikasi.
 
 ## Dependency dan konfigurasi
@@ -61,4 +61,4 @@ php artisan migrate --seed
 
 - Registrasi, lupa/reset password, verifikasi email, dan profil admin dikerjakan pada fitur Admin Management.
 - Role `admin` tersedia, namun belum ada permission yang ditetapkan untuknya.
-- Tampilan `/dashboard` masih landing awal; konten operasional akan ditambahkan pada tahap fitur dashboard berikutnya.
+- Konten analitik dashboard mencakup kartu ringkasan, daftar terbaru, grafik, dan filter. Implementasi dicatat di [Dashboard Features — Technical Documentation](dashboard-features-technical.md).

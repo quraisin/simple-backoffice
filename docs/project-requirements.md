@@ -28,6 +28,7 @@ Urutan berikut menjadi roadmap implementasi. Setiap fitur dimulai setelah requir
 | 4 | [Product Category Management](product-category-management-requirements.md) | Selesai |
 | 5 | [Cart Management](cart-management-requirements.md) | Selesai |
 | 6 | [Orders Management](orders-management-requirements.md) | Selesai |
+| 7 | [Dashboard Features](dashboard-features-requirements.md) | Selesai |
 
 Role dan permission dikelola sebagai bagian dari authorization dan Admin Management; permission diberikan langsung kepada user, bukan kepada role.
 
@@ -66,3 +67,4 @@ Detail requirement Authentication dan Authorization berada di [authentication-au
 - 2026-11-26: Orders Management dimulai pada tahap pengumpulan requirement; implementasi menunggu keputusan checkout, status, stok, snapshot, pajak, pembayaran, dan operasi dashboard.
 - 2026-11-26: Orders Management requirements difinalkan dan implementasi tahap awal diselesaikan.
 - 2026-11-26: Orders Management UI pembatalan dirapikan memakai modal; fitur dinyatakan selesai oleh pengguna. Dokumentasi lintas fitur diselaraskan.
+- 2026-11-30: Dashboard Features selesai dengan kartu ringkasan, daftar terbaru, grafik analitik, filter rentang waktu/status, dan dokumentasi teknis.
