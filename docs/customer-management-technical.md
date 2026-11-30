@@ -46,6 +46,19 @@ Validasi form mewajibkan nama maksimal 255 karakter, email valid/unik, dan nomor
 
 `CustomerAuditLogger` mencatat `customer.created`, `customer.updated`, `customer.deleted`, dan `customer.restored`. Update hanya mencatat ketika nilai berubah. Metadata update menyimpan nilai sebelum/sesudah; event delete membawa snapshot kontak dan ID cart terkait. Audit global dapat dicari berdasarkan event, ID customer, nama, atau email.
 
+## Data sintetis untuk statistik dashboard
+
+Artisan command `dashboard:generate-sample-data` menghasilkan customer, cart, item cart, order, dan snapshot item order bertanggal untuk pengujian grafik/kartu dashboard. Command bukan seeder dan tidak dimasukkan ke `DatabaseSeeder`.
+
+Default command membuat 50 customer, masing-masing dengan 1–3 cart. Cart checkout menghasilkan order dengan status campuran `paid`, `processing`, dan `cancelled`; sebagian customer di-soft-delete untuk mengisi filter status customer. Semua `created_at` customer/cart/order/item berada di rentang tanggal inklusif yang diberikan. Perintah memakai produk berstatus aktif yang tersedia pada database.
+
+```sh
+php artisan dashboard:generate-sample-data
+php artisan dashboard:generate-sample-data --customers=100 --from=2026-10-20 --to=2026-10-30
+```
+
+Email customer sintetis memakai prefix `dashstat-YYYYMM-` dan domain `@example.test`. Prefix berdasarkan bulan `--from` berfungsi sebagai penanda dan mencegah command dijalankan ulang menggandakan dataset. Jalankan dashboard dengan rentang kustom 20–30 Oktober 2026 (atau rentang yang dipakai saat generate) untuk melihat grafiknya. Command membuat snapshot order dan item tanpa menjalankan checkout; stok produk, stock movement, dan audit operasional tidak berubah. Data ini ditujukan untuk statistik dashboard, bukan simulasi pembukuan atau pengujian alur checkout.
+
 ## File utama
 
 - `routes/web.php`
@@ -53,6 +66,7 @@ Validasi form mewajibkan nama maksimal 255 karakter, email valid/unik, dan nomor
 - `app/Models/Customer.php`
 - `app/Models/CustomerAudit.php`
 - `app/Services/CustomerAuditLogger.php`
+- `app/Console/Commands/GenerateDashboardSampleData.php`
 - `app/Support/PermissionCatalog.php`
 - `database/migrations/2026_11_30_100000_create_customer_audits_table.php`
 - `database/migrations/2026_11_30_110000_make_customer_email_unique.php`

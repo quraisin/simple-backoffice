@@ -23,6 +23,8 @@ Tanggal pembaruan: 2026-11-30 (Asia/Jakarta)
 7. Orders Management — selesai; requirements dan technical docs final tersedia.
 8. Dashboard Features — selesai; requirements dan technical docs tersedia.
 
+Data statistik sintetis untuk rentang 20–30 Oktober 2026 telah dibuat melalui `dashboard:generate-sample-data`: 50 customer, 96 cart, 84 order, dan 207 item order. Jalankan rentang kustom yang sama di Dashboard untuk melihat grafik; detail generator ada di dokumentasi teknis Customer Management.
+
 ## Konteks fitur yang sudah selesai
 
 - Authentication/Admin Management punya requirements dan technical docs tersendiri, dark UI, session timeout 30 menit, direct permissions, audit, dan timezone Jakarta.

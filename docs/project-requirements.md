@@ -71,3 +71,4 @@ Detail requirement Authentication dan Authorization berada di [authentication-au
 - 2026-11-30: Dashboard Features selesai dengan kartu ringkasan, daftar terbaru, grafik analitik, filter rentang waktu/status, dan dokumentasi teknis.
 - 2026-11-30: Customer Management ditambahkan setelah Orders Management; mencakup data kontak customer untuk Cart/Orders, soft delete, permission, audit, dan dokumentasi teknis.
 - 2026-11-30: Daftar customer diurutkan berdasarkan waktu pembuatan terbaru; detail customer dilengkapi tab Cart, Riwayat order, dan Audit. Riwayat order tetap mencakup order soft-deleted.
+- 2026-11-30: Artisan command `dashboard:generate-sample-data` ditambahkan untuk menghasilkan data customer/cart/order sintetis bertanggal tanpa seeder; dataset Oktober 2026 dibuat untuk pengujian statistik dashboard.
