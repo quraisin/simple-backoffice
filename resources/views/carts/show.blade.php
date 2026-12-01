@@ -27,7 +27,7 @@
         <div class="table-wrap"><table><thead><tr><th>Produk</th><th>Status produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th>Aksi</th></tr></thead><tbody>
             @forelse ($cart->items as $item)
                 @php($unavailable = $item->product->status !== 'active' || $item->product->trashed())
-                <tr data-cart-item data-update-url="{{ route('carts.items.update', [$cart, $item]) }}" data-unit-price="{{ $item->product->effectivePrice() }}" @if($unavailable) style="background:#050706;color:#67716b" @endif>
+                <tr data-cart-item data-update-url="{{ route('carts.items.update', [$cart, $item]) }}" data-unit-price="{{ $item->product->effectivePrice() }}" @if($unavailable) style="background:#14161F;color:#8A8DA6" @endif>
                     <td><strong>{{ $item->product->name }}</strong><br><span class="muted">{{ $item->product->sku }}</span>@if($item->product->trashed())<br><span class="badge inactive">Produk terhapus</span>@endif</td>
                     <td>{{ $item->product->trashed() ? 'Terhapus' : ucfirst($item->product->status) }} @if($unavailable)<br><small>Sebaiknya hapus item ini sebelum checkout.</small>@endif</td>
                     <td>Rp {{ number_format($item->product->effectivePrice(), 0, ',', '.') }}</td>
@@ -40,7 +40,7 @@
         <div style="max-width:370px;margin:22px 0 0 auto">
             <div class="actions" style="justify-content:space-between;padding:8px 0"><span>Subtotal semua produk</span><strong id="cart-subtotal" data-value="{{ $subtotal }}">Rp {{ number_format($subtotal, 0, ',', '.') }}</strong></div>
             <div class="actions" style="justify-content:space-between;padding:8px 0"><span>Pajak (11%)</span><strong id="cart-tax" data-value="{{ $tax }}">Rp {{ number_format($tax, 0, ',', '.') }}</strong></div>
-            <div class="actions" style="justify-content:space-between;padding:13px 0;border-top:1px solid #34453c;font-size:16px"><strong>Grand total</strong><strong id="cart-grand-total" data-value="{{ $grandTotal }}">Rp {{ number_format($grandTotal, 0, ',', '.') }}</strong></div>
+            <div class="actions" style="justify-content:space-between;padding:13px 0;border-top:1px solid #2A2E3D;font-size:16px"><strong>Grand total</strong><strong id="cart-grand-total" data-value="{{ $grandTotal }}">Rp {{ number_format($grandTotal, 0, ',', '.') }}</strong></div>
         </div>
     </section>
 
@@ -52,7 +52,7 @@
         <div class="section-head"><div><h2>Audit Logs</h2><p class="muted">Riwayat perubahan pada cart ini.</p></div><a class="button" href="{{ route('carts.audit', ['search' => $cart->id]) }}">Semua Audit Logs</a></div>
         <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Event</th><th>Pelaku</th><th>Detail</th></tr></thead><tbody>
             @forelse ($audits as $audit)
-                <tr><td>{{ $audit->created_at->format('d M Y H:i') }}</td><td>{{ $audit->event }}</td><td>{{ $audit->actor?->email ?? 'System' }}</td><td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#9aa8a0;font-size:11px">{{ json_encode($audit->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td></tr>
+                <tr><td>{{ $audit->created_at->format('d M Y H:i') }}</td><td>{{ $audit->event }}</td><td>{{ $audit->actor?->email ?? 'System' }}</td><td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#8A8DA6;font-size:11px">{{ json_encode($audit->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td></tr>
             @empty <tr><td colspan="4" class="muted">Belum ada audit untuk cart ini.</td></tr> @endforelse
         </tbody></table></div>
         <div class="pagination"><span>Halaman {{ $audits->currentPage() }} dari {{ max(1, $audits->lastPage()) }}</span><div class="actions">@if ($audits->previousPageUrl())<a class="button" href="{{ $audits->previousPageUrl() }}">Sebelumnya</a>@endif @if ($audits->nextPageUrl())<a class="button" href="{{ $audits->nextPageUrl() }}">Berikutnya</a>@endif</div></div>

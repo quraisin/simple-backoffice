@@ -79,15 +79,15 @@
         </dialog>
         <style>
             .product-image-trigger { display: block; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: zoom-in; }
-            .product-image-trigger:focus-visible { outline: 2px solid #8db9a0; outline-offset: 4px; }
+            .product-image-trigger:focus-visible { outline: 2px solid #4ADE80; outline-offset: 4px; }
             .product-gallery-thumb { border-radius: 8px; }
-            .product-lightbox { width: min(94vw, 1180px); max-width: none; max-height: 94vh; padding: 16px; overflow: hidden; border: 1px solid #394b41; border-radius: 14px; background: #111a15; color: #e8eeeb; box-shadow: 0 25px 80px #000b; }
+            .product-lightbox { width: min(94vw, 1180px); max-width: none; max-height: 94vh; padding: 16px; overflow: hidden; border: 1px solid #2A2E3D; border-radius: 14px; background: #1A1D29; color: #EDEDF5; box-shadow: 0 25px 80px #000b; }
             .product-lightbox::backdrop { background: #000d; backdrop-filter: blur(4px); }
             .product-lightbox-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
             .product-lightbox-viewer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
             .product-lightbox-viewer img { display: block; width: 100%; height: min(76vh, 850px); object-fit: contain; }
             .product-lightbox-nav { width: 42px; height: 48px; padding: 0; font-size: 27px; }
-            .product-lightbox-caption { margin: 10px 0 0; color: #aab8b0; text-align: center; font-size: 13px; }
+            .product-lightbox-caption { margin: 10px 0 0; color: #8A8DA6; text-align: center; font-size: 13px; }
             @media (max-width: 580px) { .product-lightbox { width: 96vw; padding: 10px; } .product-lightbox-viewer { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 5px; } .product-lightbox-viewer img { height: 70vh; } .product-lightbox-nav { width: 36px; } }
         </style>
         <script>
@@ -189,7 +189,7 @@
         <div class="section-head"><div><h2>Audit produk</h2><p class="muted">Perubahan harga, stok, status, gambar, dan operasi produk.</p></div></div>
         <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Event</th><th>Pelaku</th><th>Metadata</th></tr></thead><tbody>
             @forelse ($audits as $entry)
-                <tr><td>{{ $entry->created_at->format('d M Y H:i') }}</td><td>{{ $entry->event }}</td><td>{{ $entry->actor?->email ?? 'System' }}</td><td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#9aa8a0;font-size:11px">{{ json_encode($entry->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td></tr>
+                <tr><td>{{ $entry->created_at->format('d M Y H:i') }}</td><td>{{ $entry->event }}</td><td>{{ $entry->actor?->email ?? 'System' }}</td><td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#8A8DA6;font-size:11px">{{ json_encode($entry->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td></tr>
             @empty
                 <tr><td colspan="4" class="muted">Belum ada audit.</td></tr>
             @endforelse

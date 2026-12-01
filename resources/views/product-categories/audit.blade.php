@@ -10,7 +10,7 @@
     <section class="panel">
         <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Kategori</th><th>Event</th><th>Pelaku</th><th>Metadata</th></tr></thead><tbody>
             @forelse ($audits as $audit)
-                <tr><td>{{ $audit->created_at->format('d M Y H:i') }}</td><td>{{ $audit->category?->name ?? 'Kategori tidak tersedia' }}</td><td>{{ $audit->event }}</td><td>{{ $audit->actor?->email ?? 'System' }}</td><td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#9aa8a0;font-size:11px">{{ json_encode($audit->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td></tr>
+                <tr><td>{{ $audit->created_at->format('d M Y H:i') }}</td><td>{{ $audit->category?->name ?? 'Kategori tidak tersedia' }}</td><td>{{ $audit->event }}</td><td>{{ $audit->actor?->email ?? 'System' }}</td><td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#8A8DA6;font-size:11px">{{ json_encode($audit->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td></tr>
             @empty
                 <tr><td colspan="5" class="muted">Belum ada audit kategori.</td></tr>
             @endforelse

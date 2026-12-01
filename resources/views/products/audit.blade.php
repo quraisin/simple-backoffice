@@ -24,7 +24,7 @@
                     <td>{{ $entry->product?->name ?? ($entry->metadata['name'] ?? 'Produk terhapus') }}</td>
                     <td>{{ $entry->event }}</td>
                     <td>{{ $entry->actor?->email ?? 'System' }}</td>
-                    <td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#9aa8a0;font-size:11px">{{ json_encode($entry->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td>
+                    <td><details><summary>Lihat</summary><pre style="max-width:380px;overflow:auto;white-space:pre-wrap;color:#8A8DA6;font-size:11px">{{ json_encode($entry->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td>
                 </tr>
             @empty
                 <tr><td colspan="5" class="muted">Belum ada audit.</td></tr>

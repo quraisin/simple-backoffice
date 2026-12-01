@@ -69,19 +69,19 @@
                 <small>Ketik untuk mencari kategori, pilih dari daftar, atau klik × pada tag untuk melepas pilihan. Produk dapat memiliki beberapa kategori atau tanpa kategori.</small>
             </div>
             <style>
-                .category-tag-select { position:relative; min-height:48px; padding:6px 9px; border:1px solid #34453c; border-radius:8px; background:#0f1713; }
-                .category-tag-select:focus-within { border-color:#72a88c; box-shadow:0 0 0 3px #72a88c24; }
+                .category-tag-select { position:relative; min-height:48px; padding:6px 9px; border:1px solid #2A2E3D; border-radius:8px; background:#14161F; }
+                .category-tag-select:focus-within { border-color:#8B7FFF; box-shadow:0 0 0 3px #8B7FFF24; }
                 .category-tag-list { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px; }
-                .category-tag { display:inline-flex; align-items:center; gap:7px; max-width:100%; padding:4px 5px 4px 9px; border:1px solid #3d6652; border-radius:6px; background:#20372b; color:#dcebe1; font-size:12px; }
+                .category-tag { display:inline-flex; align-items:center; gap:7px; max-width:100%; padding:4px 5px 4px 9px; border:1px solid #2A2E3D; border-radius:6px; background:#2A2E3D; color:#EDEDF5; font-size:12px; }
                 .category-tag-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-                .category-tag-remove { display:grid; place-items:center; width:21px; height:21px; padding:0; border:0; border-left:1px solid #3d6652; background:transparent; color:#bdd2c4; font:inherit; font-size:17px; line-height:1; cursor:pointer; }
+                .category-tag-remove { display:grid; place-items:center; width:21px; height:21px; padding:0; border:0; border-left:1px solid #2A2E3D; background:transparent; color:#D4D3E0; font:inherit; font-size:17px; line-height:1; cursor:pointer; }
                 .category-tag-select input#category-search { display:inline-block; width:min(100%,240px); min-width:150px; min-height:34px; padding:4px 5px; border:0; box-shadow:none; background:transparent; }
-                .category-tag-options { position:absolute; z-index:20; top:calc(100% + 5px); right:0; left:0; max-height:240px; overflow:auto; padding:5px; border:1px solid #394b41; border-radius:8px; background:#151f1a; box-shadow:0 14px 35px #0008; }
+                .category-tag-options { position:absolute; z-index:20; top:calc(100% + 5px); right:0; left:0; max-height:240px; overflow:auto; padding:5px; border:1px solid #2A2E3D; border-radius:8px; background:#1D202C; box-shadow:0 14px 35px #0008; }
                 .category-tag-options[hidden] { display:none; }
-                .category-tag-option { display:flex; align-items:center; justify-content:space-between; width:100%; padding:9px 10px; border:0; border-radius:6px; background:transparent; color:#dbe5df; text-align:left; font:inherit; font-size:13px; cursor:pointer; }
-                .category-tag-option:hover, .category-tag-option:focus-visible { outline:0; background:#203128; }
-                .category-tag-option[aria-selected="true"]::after { content:"✓"; color:#8db9a0; }
-                .category-tag-empty { margin:0; padding:10px; color:#9aa8a0; font-size:12px; }
+                .category-tag-option { display:flex; align-items:center; justify-content:space-between; width:100%; padding:9px 10px; border:0; border-radius:6px; background:transparent; color:#EDEDF5; text-align:left; font:inherit; font-size:13px; cursor:pointer; }
+                .category-tag-option:hover, .category-tag-option:focus-visible { outline:0; background:#2A2E3D; }
+                .category-tag-option[aria-selected="true"]::after { content:"✓"; color:#4ADE80; }
+                .category-tag-empty { margin:0; padding:10px; color:#8A8DA6; font-size:12px; }
             </style>
             <script>
                 (() => {

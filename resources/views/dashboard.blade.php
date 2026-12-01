@@ -5,8 +5,8 @@
 @section('content')
     <style>
         .dashboard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
-        .stat-card { padding: 20px; border: 1px solid #283831; border-radius: 13px; background: #141d19; }
-        .stat-card p { margin: 0 0 12px; color: #9aa8a0; font-size: 13px; }
+        .stat-card { padding: 20px; border: 1px solid #2A2E3D; border-radius: 13px; background: #1D202C; }
+        .stat-card p { margin: 0 0 12px; color: #8A8DA6; font-size: 13px; }
         .stat-card strong { font-size: 30px; font-weight: 650; letter-spacing: -.04em; }
         .dashboard-section { margin-top: 22px; }
         .dashboard-section > h2 { margin: 0 0 14px; }
@@ -17,24 +17,26 @@
         .analytics-filter .contents[hidden] { display: none; }
         .analytics-filter .button { min-height: 40px; }
         .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .chart-card { min-width: 0; padding: 20px; border: 1px solid #283831; border-radius: 13px; background: #141d19; }
+        .chart-card { min-width: 0; padding: 20px; border: 1px solid #2A2E3D; border-radius: 13px; background: #1D202C; }
         .chart-card h2 { margin-bottom: 4px; }
         .chart-card .muted { margin: 0; font-size: 12px; }
         .chart-card svg { display: block; width: 100%; height: 230px; margin-top: 16px; overflow: visible; }
-        .chart-card .chart-empty { display: grid; height: 230px; place-items: center; color: #819087; font-size: 13px; }
+        .chart-card .chart-empty { display: grid; height: 230px; place-items: center; color: #8A8DA6; font-size: 13px; }
         .list-panel { padding: 0; overflow: hidden; }
         .chart-grid > .list-panel + .list-panel { margin-top: 0; }
         .list-panel .section-head { margin: 0; padding: 18px 20px 12px; }
         .list-panel .table-wrap { padding: 0 8px 8px; }
         .list-panel td { padding-block: 11px; }
-        .chart-axis { stroke: #314139; stroke-width: 1; }
-        .chart-line { fill: none; stroke: #78c29a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-        .chart-dot { fill: #a9dfbd; }
-        .chart-dot { cursor: crosshair; }
-        .chart-tooltip rect { fill: #0c1410; stroke: #72a88c; stroke-width: 1; }
-        .chart-tooltip text { fill: #e8eeeb; font-size: 11px; font-weight: 600; }
-        .chart-tooltip .tooltip-label { fill: #9aa8a0; font-size: 10px; font-weight: 450; }
-        .chart-label { fill: #819087; font-size: 10px; }
+        .chart-axis { stroke: #2A2E3D; stroke-width: 1; }
+        .chart-line { fill: none; stroke: #8B7FFF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .chart-dot { fill: #4ADE80; pointer-events: none; }
+        .chart-point { cursor: crosshair; outline: none; }
+        .chart-hit-area { fill: transparent; pointer-events: all; }
+        .chart-point:focus-visible .chart-hit-area { stroke: #8B7FFF; stroke-opacity: .55; stroke-width: 2; }
+        .chart-tooltip rect { fill: #14161F; stroke: #8B7FFF; stroke-width: 1; }
+        .chart-tooltip text { fill: #EDEDF5; font-size: 14px; font-weight: 650; }
+        .chart-tooltip .tooltip-label { fill: #8A8DA6; font-size: 13px; font-weight: 450; }
+        .chart-label { fill: #8A8DA6; font-size: 10px; }
         @media (max-width: 760px) { .dashboard-grid { grid-template-columns: 1fr; } .chart-grid { grid-template-columns: 1fr; } }
     </style>
 
@@ -82,10 +84,10 @@
             if (!tooltip || !label || !value) return;
 
             const showTooltip = (dot) => {
-                const x = Number(dot.getAttribute('cx'));
-                const y = Number(dot.getAttribute('cy'));
-                const left = x > 470 ? x - 164 : x + 10;
-                const top = y < 54 ? y + 10 : y - 50;
+                const x = Number(dot.dataset.x);
+                const y = Number(dot.dataset.y);
+                const left = x > 428 ? x - 210 : x + 12;
+                const top = y < 70 ? y + 12 : y - 63;
 
                 label.textContent = dot.dataset.tooltipLabel;
                 value.textContent = dot.dataset.tooltipValue;
@@ -94,7 +96,7 @@
             };
             const hideTooltip = () => tooltip.setAttribute('visibility', 'hidden');
 
-            chart.querySelectorAll('.chart-dot').forEach((dot) => {
+            chart.querySelectorAll('.chart-point').forEach((dot) => {
                 dot.addEventListener('mouseenter', () => showTooltip(dot));
                 dot.addEventListener('mouseleave', hideTooltip);
                 dot.addEventListener('focus', () => showTooltip(dot));

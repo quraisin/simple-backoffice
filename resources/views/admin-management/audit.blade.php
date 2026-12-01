@@ -29,7 +29,7 @@
                             <td>{{ $entry->actor?->email ?? 'Akun terhapus' }}</td>
                             <td>{{ $entry->target?->email ?? ($entry->metadata['email'] ?? $entry->metadata['target_email'] ?? '—') }}</td>
                             <td>{{ $entry->reason ?: '—' }}</td>
-                            <td><details><summary>Lihat</summary><pre style="max-width: 260px; overflow: auto; white-space: pre-wrap; color: #9aa8a0; font-size: 11px">{{ json_encode($entry->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td>
+                            <td><details><summary>Lihat</summary><pre style="max-width: 260px; overflow: auto; white-space: pre-wrap; color: #8A8DA6; font-size: 11px">{{ json_encode($entry->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></details></td>
                         </tr>
                     @empty
                         <tr><td colspan="6" class="muted">Belum ada catatan audit.</td></tr>
