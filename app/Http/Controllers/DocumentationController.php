@@ -88,6 +88,10 @@ class DocumentationController extends Controller
         $documents = collect($groups)->flatMap(fn (array $group) => $group['documents']);
         $document = $documents->firstWhere('slug', $slug);
         abort_unless($document, 404);
+        $activeCategory = collect($groups)
+            ->filter(fn (array $group) => collect($group['documents'])->contains('slug', $slug))
+            ->keys()
+            ->first();
 
         $markdown = file_get_contents(base_path('docs/'.$document['file']));
         abort_if($markdown === false, 404);
@@ -107,6 +111,7 @@ class DocumentationController extends Controller
         return view('documentation.show', [
             'groups' => $groups,
             'document' => $document,
+            'activeCategory' => $activeCategory,
             'markdownHtml' => Str::markdown($markdown, ['html_input' => 'escape', 'allow_unsafe_links' => false]),
         ]);
     }
