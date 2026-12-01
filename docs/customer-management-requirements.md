@@ -45,3 +45,7 @@ Mengelola data kontak customer yang dipakai Cart Management dan disalin sebagai 
 - 2026-11-30: Customer Management ditambahkan ke roadmap; requirement dirumuskan dari model customer dan integrasi Cart/Orders yang telah tersedia.
 - 2026-11-30: Implementasi daftar, CRUD, soft delete/restore, audit, authorization, integrasi cart, dan dokumentasi teknis diselesaikan.
 - 2026-11-30: Daftar ditetapkan/diimplementasikan dengan urutan customer terbaru lebih dulu; detail dilengkapi tab riwayat order dan audit.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

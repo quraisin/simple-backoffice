@@ -60,3 +60,7 @@ Mengelola kategori produk dan relasi kategori-produk pada dashboard backoffice.
 - 2026-11-26: Implementasi selesai; dokumentasi teknis dibuat dan roadmap diperbarui ke Cart Management.
 
 Implementasi dijelaskan dalam [dokumentasi teknis Product Category Management](product-category-management-technical.md).
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

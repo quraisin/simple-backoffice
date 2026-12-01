@@ -68,3 +68,7 @@ Customer detail menampilkan riwayat order berdasarkan `customer_id`, termasuk or
 ## Setup dan batasan
 
 Jalankan `php artisan migrate` dan `php artisan db:seed` pada environment baru untuk menyiapkan skema dan permission Orders. Tidak ada payment gateway, export CSV, edit snapshot, UI penghapusan, atau broadcast Reverb dalam lingkup selesai ini. Test suite tidak dijalankan.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

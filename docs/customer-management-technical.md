@@ -82,3 +82,7 @@ php artisan dashboard:generate-customer-transactions
 - `resources/views/customers/`
 - `docs/customer-management-requirements.md`
 - `resources/views/layouts/admin.blade.php`
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

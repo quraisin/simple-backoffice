@@ -84,3 +84,7 @@ Customer dan order dikelompokkan berdasarkan timestamp `created_at`. Nilai grafi
 `php -l` berhasil untuk `DashboardController.php` dan `routes/web.php`; `php artisan view:cache` dan `git diff --check` berhasil. Test suite tidak dijalankan.
 
 Tooltip grafik memakai event `mouseenter`/`mouseleave` dan `focus`/`blur` pada setiap dot, tanpa library pihak ketiga.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

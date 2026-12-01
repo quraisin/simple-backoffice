@@ -48,3 +48,7 @@ Menyediakan autentikasi admin dan dasar otorisasi untuk dashboard backoffice.
 
 - 2026-11-25: Requirement diperbarui berdasarkan jawaban pengguna: login saja, session idle 30 menit, role super-admin/admin, permission ditempel langsung ke user, dan dashboard memerlukan autentikasi serta otorisasi.
 - 2026-11-25: Tema tampilan login dan dashboard diubah dari tema terang menjadi dark/night.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

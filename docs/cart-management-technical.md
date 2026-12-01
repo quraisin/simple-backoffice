@@ -110,3 +110,7 @@ Kedua migration Cart dan Audit sudah diterapkan pada PostgreSQL lokal dan seeder
 ## Integrasi Orders
 
 `OrderController::checkout` mengunci baris cart. Operasi tambah/hapus item dan update quantity juga mengunci cart sebelum item/produk, sehingga mutasi cart tidak berjalan bersamaan dengan checkout. Order membuat snapshot yang immutable; cart tidak menyimpan snapshot harga dan tetap menampilkan harga produk berjalan.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

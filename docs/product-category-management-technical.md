@@ -97,3 +97,7 @@ php artisan db:seed --class='Database\\Seeders\\ProductCategorySeeder'
 - `resources/views/product-categories/`
 - `resources/views/products/form.blade.php`
 - `resources/views/products/show.blade.php`
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

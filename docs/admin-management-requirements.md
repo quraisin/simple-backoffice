@@ -74,3 +74,7 @@ Implementasi selesai dan dirinci dalam [dokumentasi teknis Admin Management](adm
 - 2026-11-25: Diperbarui: input teks konfirmasi `YA` di modal nonaktif dihilangkan dan detail admin menampilkan waktu login terakhir.
 - 2026-11-25: Zona waktu aplikasi ditetapkan ke `Asia/Jakarta` agar waktu login terakhir sesuai waktu Jakarta.
 - 2026-11-25: Input Alasan Pencatatan dihapus dari Create/Update; reason validasi dan penyimpanan audit dibuat opsional. Kolom `admin_audits.reason` sudah nullable.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

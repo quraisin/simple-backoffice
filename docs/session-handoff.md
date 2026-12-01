@@ -44,3 +44,7 @@ Semua fitur roadmap yang tercantum telah selesai. Customer Management merupakan 
 ## Catatan workspace
 
 Perubahan aplikasi dan dokumentasi berada di workspace repository. Jangan menghapus atau mereset perubahan yang sudah ada tanpa instruksi pengguna.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

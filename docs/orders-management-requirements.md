@@ -57,3 +57,7 @@ Audit permanen mencatat event order dibuat, dibayar, dan dibatalkan beserta acto
 - 2026-11-26: UI pembatalan memakai modal di baris aksi detail order, dengan alasan opsional.
 - 2026-11-26: Pengguna menyatakan Orders Management selesai.
 - 2026-11-30: Integrasi Customer Management menambahkan riwayat order pada detail customer, termasuk transaksi soft-deleted.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

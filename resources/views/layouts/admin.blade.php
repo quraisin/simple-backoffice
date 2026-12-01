@@ -104,6 +104,7 @@
             @can('orders.view')
                 <a href="{{ route('orders.index') }}" @class(['active' => request()->routeIs('orders.*')])>Orders</a>
             @endcan
+            <a href="{{ route('documentation.index') }}" @class(['active' => request()->routeIs('documentation.*')])>Documentation</a>
         </nav>
         <div class="account">
             <span>{{ auth()->user()->email }}</span>

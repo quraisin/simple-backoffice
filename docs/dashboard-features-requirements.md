@@ -53,3 +53,7 @@ Setiap titik pada garis grafik menampilkan label tanggal/periode dan nilai saat 
 
 - 2026-11-30: Requirement dashboard analitik dicatat dan implementasi dinyatakan selesai.
 - 2026-12-01: Tooltip nilai ditambahkan untuk setiap titik grafik, termasuk dukungan fokus keyboard.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

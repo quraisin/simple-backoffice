@@ -40,6 +40,8 @@ Role dan permission dikelola sebagai bagian dari authorization dan Admin Managem
 - Perbarui dokumen requirement setiap ada perubahan atau keputusan baru.
 - Setelah implementasi fitur selesai, buat dokumentasi teknis yang menjelaskan route, data, proses, authorization, dan file utama yang terlibat.
 - Gunakan dokumen requirement fitur sebagai acuan implementasi dan dokumentasi teknis sebagai catatan perilaku sistem yang sudah dibuat.
+- Sediakan menu Documentation dalam dashboard yang merender dokumen Markdown ke halaman website dan mengelompokkannya berdasarkan fitur. Project Requirements berada di kategori General; session handoff bersifat internal dan tidak ditampilkan.
+- Semua dokumen menampilkan copyright Quraisenterprise.
 
 ## Requirement awal Authentication dan Authorization
 
@@ -73,3 +75,8 @@ Detail requirement Authentication dan Authorization berada di [authentication-au
 - 2026-11-30: Daftar customer diurutkan berdasarkan waktu pembuatan terbaru; detail customer dilengkapi tab Cart, Riwayat order, dan Audit. Riwayat order tetap mencakup order soft-deleted.
 - 2026-11-30: Artisan command `dashboard:generate-sample-data` ditambahkan untuk menghasilkan data customer/cart/order sintetis bertanggal tanpa seeder; dataset Oktober 2026 dibuat untuk pengujian statistik dashboard.
 - 2026-11-30: Command tambahan `dashboard:generate-customer-transactions` dan dataset 10 cart/10 order untuk 5 customer existing ditambahkan guna memperkaya statistik Oktober 2026.
+- 2026-12-01: Portal Documentation ditambahkan ke dashboard dengan kategori General dan kategori tiap fitur; session handoff dikecualikan dari menu dan seluruh dokumen diberi copyright Quraisenterprise.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

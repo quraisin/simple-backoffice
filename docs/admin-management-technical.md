@@ -111,3 +111,7 @@ Audit dapat dibaca oleh super-admin melalui `/admin-management/audit` atau bagia
 - `resources/views/profile/edit.blade.php`
 
 UI fitur ini menggunakan route/controller Laravel dan Blade server-rendered. View memakai layout dark/night bersama dashboard.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

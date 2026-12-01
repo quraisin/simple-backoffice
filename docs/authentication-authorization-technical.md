@@ -62,3 +62,7 @@ php artisan migrate --seed
 - Registrasi, lupa/reset password, verifikasi email, dan profil admin dikerjakan pada fitur Admin Management.
 - Role `admin` tersedia, namun belum ada permission yang ditetapkan untuknya.
 - Konten analitik dashboard mencakup kartu ringkasan, daftar terbaru, grafik, dan filter. Implementasi dicatat di [Dashboard Features — Technical Documentation](dashboard-features-technical.md).
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

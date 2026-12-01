@@ -88,3 +88,7 @@ Implementasi selesai dan dijelaskan dalam [dokumentasi teknis Product Management
 - 2026-11-25: Klarifikasi: kategori boleh kosong dan produk dapat aktif sebelum Product Category Management; pajak 11% ditunda sampai Cart/Orders. SKU `PRD-000001` dipakai sebagai format otomatis yang direkomendasikan.
 - 2026-11-25: Requirement final diselaraskan dengan implementasi: CSV untuk bulk import/export, stok awal 0 (import dicatat sebagai movement), gambar utama wajib saat create, kategori opsional, dan pajak ditangani pada fitur Cart/Orders.
 - 2026-11-25: Product Management dinyatakan selesai; perilaku filter data, duplikasi, dan alur penyesuaian stok didokumentasikan sesuai implementasi.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

@@ -79,3 +79,7 @@ Audit ditulis dalam transaksi bersama perubahan yang dicatat. Record audit tidak
 - 2026-11-26: Implementasi tahap awal selesai; detail cart mendapat tombol plus/minus dengan pembaruan nilai langsung.
 - 2026-11-26: Audit Logs ditambahkan untuk perubahan cart/item dan tetap bertahan setelah cart dihapus permanen.
 - 2026-11-26: Dokumen requirements dilengkapi dan diselaraskan dengan implementasi Cart Management.
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.

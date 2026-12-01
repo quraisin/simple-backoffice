@@ -124,3 +124,7 @@ Audit dapat dilihat di halaman detail produk atau `/products/audit`.
 - `database/seeders/SampleProductSeeder.php`
 - `resources/views/products/`
 - `resources/views/layouts/admin.blade.php`
+
+---
+
+© 2026 Quraisenterprise. All rights reserved.
