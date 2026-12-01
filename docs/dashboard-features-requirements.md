@@ -26,7 +26,7 @@ Dashboard menampilkan maksimal 10 data terbaru untuk setiap daftar:
 - Customer aktif.
 - Cart semua status.
 
-Setiap daftar menampilkan data ringkas dan tautan ke modul terkait bila tersedia.
+Setiap daftar menampilkan data ringkas dan tautan ke modul terkait bila tersedia. Tabel Order Terbaru menggabungkan nomor invoice, nama customer, dan email pada satu kolom; tabel Customer Aktif Terbaru menggabungkan nama, email, dan nomor telepon pada satu kolom serta menyediakan tombol Semua customer.
 
 ## Grafik dan filter
 
@@ -40,6 +40,8 @@ Filter rentang tanggal yang tersedia: Today (default), 7 Days, 1 Month, 6 Months
 
 Rentang tanggal diterapkan pada ketiga grafik secara bersamaan. Grafik hingga 45 hari menampilkan bucket harian; rentang yang lebih panjang menampilkan bucket bulanan.
 
+Setiap titik pada garis grafik menampilkan label tanggal/periode dan nilai saat pointer diarahkan ke titik. Titik juga dapat difokuskan dengan keyboard untuk menampilkan informasi yang sama.
+
 ## Akses dan integrasi
 
 - Dashboard hanya dapat dibuka oleh admin aktif yang login dan memiliki permission `dashboard.access`.
@@ -50,3 +52,4 @@ Rentang tanggal diterapkan pada ketiga grafik secara bersamaan. Grafik hingga 45
 ## Riwayat perubahan
 
 - 2026-11-30: Requirement dashboard analitik dicatat dan implementasi dinyatakan selesai.
+- 2026-12-01: Tooltip nilai ditambahkan untuk setiap titik grafik, termasuk dukungan fokus keyboard.

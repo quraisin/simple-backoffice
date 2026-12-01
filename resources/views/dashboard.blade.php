@@ -23,12 +23,17 @@
         .chart-card svg { display: block; width: 100%; height: 230px; margin-top: 16px; overflow: visible; }
         .chart-card .chart-empty { display: grid; height: 230px; place-items: center; color: #819087; font-size: 13px; }
         .list-panel { padding: 0; overflow: hidden; }
+        .chart-grid > .list-panel + .list-panel { margin-top: 0; }
         .list-panel .section-head { margin: 0; padding: 18px 20px 12px; }
         .list-panel .table-wrap { padding: 0 8px 8px; }
         .list-panel td { padding-block: 11px; }
         .chart-axis { stroke: #314139; stroke-width: 1; }
         .chart-line { fill: none; stroke: #78c29a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
         .chart-dot { fill: #a9dfbd; }
+        .chart-dot { cursor: crosshair; }
+        .chart-tooltip rect { fill: #0c1410; stroke: #72a88c; stroke-width: 1; }
+        .chart-tooltip text { fill: #e8eeeb; font-size: 11px; font-weight: 600; }
+        .chart-tooltip .tooltip-label { fill: #9aa8a0; font-size: 10px; font-weight: 450; }
         .chart-label { fill: #819087; font-size: 10px; }
         @media (max-width: 760px) { .dashboard-grid { grid-template-columns: 1fr; } .chart-grid { grid-template-columns: 1fr; } }
     </style>
@@ -68,14 +73,44 @@
         @include('dashboard.chart', ['title' => 'Jumlah Order', 'subtitle' => 'Order dibuat per hari atau bulan · '.ucfirst($filters['order_status']), 'data' => $orderChart, 'format' => 'count'])
     </section>
 
+    <script>
+        document.querySelectorAll('.chart-svg').forEach((chart) => {
+            const tooltip = chart.querySelector('.chart-tooltip');
+            const label = tooltip?.querySelector('.tooltip-label');
+            const value = tooltip?.querySelector('.tooltip-value');
+
+            if (!tooltip || !label || !value) return;
+
+            const showTooltip = (dot) => {
+                const x = Number(dot.getAttribute('cx'));
+                const y = Number(dot.getAttribute('cy'));
+                const left = x > 470 ? x - 164 : x + 10;
+                const top = y < 54 ? y + 10 : y - 50;
+
+                label.textContent = dot.dataset.tooltipLabel;
+                value.textContent = dot.dataset.tooltipValue;
+                tooltip.setAttribute('transform', `translate(${left} ${top})`);
+                tooltip.setAttribute('visibility', 'visible');
+            };
+            const hideTooltip = () => tooltip.setAttribute('visibility', 'hidden');
+
+            chart.querySelectorAll('.chart-dot').forEach((dot) => {
+                dot.addEventListener('mouseenter', () => showTooltip(dot));
+                dot.addEventListener('mouseleave', hideTooltip);
+                dot.addEventListener('focus', () => showTooltip(dot));
+                dot.addEventListener('blur', hideTooltip);
+            });
+        });
+    </script>
+
     <section class="dashboard-section">
         <h2>Data Terbaru</h2>
         <div class="chart-grid">
-            <article class="panel list-panel"><div class="section-head"><h2>Order Terbaru</h2><a class="button" href="{{ route('orders.index') }}">Semua order</a></div><div class="table-wrap"><table><thead><tr><th>Nomor</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead><tbody>
-                @forelse($recentOrders as $order)<tr><td><a href="{{ route('orders.show', $order) }}">{{ $order->number }}</a></td><td>{{ $order->customer_name }}</td><td><span class="badge">{{ ucfirst($order->status) }}</span></td><td>Rp {{ number_format($order->grand_total, 0, ',', '.') }}</td></tr>@empty<tr><td colspan="4" class="muted">Belum ada order.</td></tr>@endforelse
+            <article class="panel list-panel"><div class="section-head"><h2>Order Terbaru</h2><a class="button" href="{{ route('orders.index') }}">Semua order</a></div><div class="table-wrap"><table><thead><tr><th>Invoice / Customer</th><th>Status</th><th>Total</th></tr></thead><tbody>
+                @forelse($recentOrders as $order)<tr><td><strong><a href="{{ route('orders.show', $order) }}">{{ $order->number }}</a></strong><br>{{ $order->customer_name }}<br><span class="muted">{{ $order->customer_email }}</span></td><td><span class="badge">{{ ucfirst($order->status) }}</span></td><td>Rp {{ number_format($order->grand_total, 0, ',', '.') }}</td></tr>@empty<tr><td colspan="3" class="muted">Belum ada order.</td></tr>@endforelse
             </tbody></table></div></article>
-            <article class="panel list-panel"><div class="section-head"><h2>Customer Aktif Terbaru</h2><span class="muted">10 terbaru</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Telepon</th><th>Terdaftar</th></tr></thead><tbody>
-                @forelse($recentCustomers as $customer)<tr><td>{{ $customer->name }}</td><td>{{ $customer->email }}</td><td>{{ $customer->phone_number }}</td><td>{{ $customer->created_at->format('d M Y') }}</td></tr>@empty<tr><td colspan="4" class="muted">Belum ada customer aktif.</td></tr>@endforelse
+            <article class="panel list-panel"><div class="section-head"><h2>Customer Aktif Terbaru</h2>@can('customers.view')<a class="button" href="{{ route('customers.index') }}">Semua customer</a>@endcan</div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Terdaftar</th></tr></thead><tbody>
+                @forelse($recentCustomers as $customer)<tr><td><strong>{{ $customer->name }}</strong><br><span class="muted">{{ $customer->email }}</span><br>{{ $customer->phone_number }}</td><td>{{ $customer->created_at->format('d M Y') }}</td></tr>@empty<tr><td colspan="2" class="muted">Belum ada customer aktif.</td></tr>@endforelse
             </tbody></table></div></article>
             <article class="panel list-panel"><div class="section-head"><h2>Cart Terbaru</h2><a class="button" href="{{ route('carts.index') }}">Semua cart</a></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Status</th><th>Item</th></tr></thead><tbody>
                 @forelse($recentCarts as $cart)<tr><td><a href="{{ route('carts.show', $cart) }}">#{{ $cart->id }}</a></td><td>{{ $cart->customer?->name ?? 'Customer dihapus' }}</td><td><span class="badge">{{ ucfirst($cart->status) }}</span></td><td>{{ $cart->items_count }}</td></tr>@empty<tr><td colspan="4" class="muted">Belum ada cart.</td></tr>@endforelse

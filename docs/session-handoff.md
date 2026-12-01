@@ -25,6 +25,8 @@ Tanggal pembaruan: 2026-11-30 (Asia/Jakarta)
 
 Data statistik sintetis untuk rentang 20–30 Oktober 2026 telah dibuat melalui `dashboard:generate-sample-data`: 50 customer, 96 cart, 84 order, dan 207 item order. Jalankan rentang kustom yang sama di Dashboard untuk melihat grafik; detail generator ada di dokumentasi teknis Customer Management.
 
+Tambahan, `dashboard:generate-customer-transactions` membuat 10 cart dan 10 order pada 5 customer existing secara acak (dua cart/order per customer), dengan status order acak; hasil terbaru berstatus paid 5, processing 3, dan cancelled 2.
+
 ## Konteks fitur yang sudah selesai
 
 - Authentication/Admin Management punya requirements dan technical docs tersendiri, dark UI, session timeout 30 menit, direct permissions, audit, dan timezone Jakarta.

@@ -30,7 +30,7 @@ Controller memuat paling banyak 10 record dengan urutan `created_at` terbaru:
 - Customer: hanya customer aktif (tidak soft-deleted).
 - Cart: semua status, dengan relasi customer dan `items_count` untuk menghindari query per baris.
 
-Tabel order menampilkan nomor, snapshot nama customer, status, dan grand total. Tabel customer menampilkan nama, email, telepon, dan tanggal daftar. Tabel cart menampilkan ID, customer, status, dan jumlah item. Link menuju detail order/cart dan daftar modul terkait.
+Tabel order menggabungkan nomor invoice, snapshot nama customer, dan email pada kolom identitas; status dan grand total tetap menjadi kolom terpisah. Tabel customer menggabungkan nama, email, dan telepon pada kolom customer, dengan tanggal daftar di kolom tersendiri serta tombol Semua customer yang hanya tampil dengan permission `customers.view`. Tabel cart menampilkan ID, customer, status, dan jumlah item. Link menuju detail order/cart dan daftar modul terkait.
 
 ## Grafik dan filter
 
@@ -57,7 +57,7 @@ Rentang preset memakai tanggal kalender pada timezone aplikasi:
 
 `date_from` dan `date_to` divalidasi sebagai `Y-m-d`; tanggal akhir tidak boleh sebelum tanggal awal. Hari ini memakai timezone aplikasi (`Asia/Jakarta`).
 
-Customer dan order dikelompokkan berdasarkan timestamp `created_at`. Nilai grafik customer/order adalah jumlah record. Grafik pendapatan menjumlahkan kolom `orders.subtotal` (sebelum pajak), bukan `grand_total`. Rentang sampai 45 hari memakai bucket harian; rentang lebih panjang memakai bucket bulanan. Bucket kosong diisi nol agar garis grafik tetap kontinu. Grafik SVG dibuat dari data Blade tanpa dependensi JavaScript/chart pihak ketiga.
+Customer dan order dikelompokkan berdasarkan timestamp `created_at`. Nilai grafik customer/order adalah jumlah record. Grafik pendapatan menjumlahkan kolom `orders.subtotal` (sebelum pajak), bukan `grand_total`. Rentang sampai 45 hari memakai bucket harian; rentang lebih panjang memakai bucket bulanan. Bucket kosong diisi nol agar garis grafik tetap kontinu. Grafik SVG dibuat dari data Blade tanpa dependensi JavaScript/chart pihak ketiga. Setiap titik berisi nilai terformat sebagai data attribute; pointer hover atau fokus keyboard memunculkan tooltip SVG dengan label tanggal/periode dan angka (Rupiah untuk grafik pendapatan). Elemen `<title>` dan `aria-label` tetap menyediakan teks fallback.
 
 ## Data dan batasan
 
@@ -82,3 +82,5 @@ Customer dan order dikelompokkan berdasarkan timestamp `created_at`. Nilai grafi
 ## Validasi implementasi
 
 `php -l` berhasil untuk `DashboardController.php` dan `routes/web.php`; `php artisan view:cache` dan `git diff --check` berhasil. Test suite tidak dijalankan.
+
+Tooltip grafik memakai event `mouseenter`/`mouseleave` dan `focus`/`blur` pada setiap dot, tanpa library pihak ketiga.

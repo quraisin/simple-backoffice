@@ -59,6 +59,12 @@ php artisan dashboard:generate-sample-data --customers=100 --from=2026-10-20 --t
 
 Email customer sintetis memakai prefix `dashstat-YYYYMM-` dan domain `@example.test`. Prefix berdasarkan bulan `--from` berfungsi sebagai penanda dan mencegah command dijalankan ulang menggandakan dataset. Jalankan dashboard dengan rentang kustom 20–30 Oktober 2026 (atau rentang yang dipakai saat generate) untuk melihat grafiknya. Command membuat snapshot order dan item tanpa menjalankan checkout; stok produk, stock movement, dan audit operasional tidak berubah. Data ini ditujukan untuk statistik dashboard, bukan simulasi pembukuan atau pengujian alur checkout.
 
+Command tambahan `dashboard:generate-customer-transactions` membuat tepat 10 cart dan 10 order untuk 5 customer aktif yang dipilih secara acak dari database. Secara default timestamp dibuat pada 20–30 Oktober 2026, dengan syarat customer sudah dibuat sebelum akhir rentang. Setiap customer menerima dua cart; semua cart berstatus inactive karena masing-masing mempunyai order. Status order dipilih acak dari `paid`, `processing`, dan `cancelled`. Command menulis audit sample untuk cart/order dan memberi tag unik pada metadata order agar pengulangan command tidak menggandakan data. Produk harus tersedia dan aktif; stok/stock movement tetap tidak berubah.
+
+```sh
+php artisan dashboard:generate-customer-transactions
+```
+
 ## File utama
 
 - `routes/web.php`
@@ -67,6 +73,7 @@ Email customer sintetis memakai prefix `dashstat-YYYYMM-` dan domain `@example.t
 - `app/Models/CustomerAudit.php`
 - `app/Services/CustomerAuditLogger.php`
 - `app/Console/Commands/GenerateDashboardSampleData.php`
+- `app/Console/Commands/GenerateExistingCustomerTransactions.php`
 - `app/Support/PermissionCatalog.php`
 - `database/migrations/2026_11_30_100000_create_customer_audits_table.php`
 - `database/migrations/2026_11_30_110000_make_customer_email_unique.php`

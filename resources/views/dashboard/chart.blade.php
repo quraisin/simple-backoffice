@@ -13,7 +13,7 @@
             }
         @endphp
         <p class="muted">Total periode: <strong style="color:#e8eeeb">{{ $format === 'currency' ? 'Rp '.number_format($totalValue, 0, ',', '.') : number_format($totalValue, 0, ',', '.') }}</strong></p>
-        <svg viewBox="0 0 640 220" role="img" aria-label="{{ $title }}: {{ number_format($totalValue, 0, ',', '.') }} total">
+        <svg class="chart-svg" viewBox="0 0 640 220" role="img" aria-label="{{ $title }}: {{ number_format($totalValue, 0, ',', '.') }} total">
             <line class="chart-axis" x1="20" y1="174" x2="620" y2="174" />
             <line class="chart-axis" x1="20" y1="29" x2="620" y2="29" stroke-dasharray="3 5" />
             <polyline class="chart-line" points="{{ implode(' ', $pointList) }}" />
@@ -23,11 +23,19 @@
                     $y = 174 - ($point['value'] / $maxValue * 145);
                     $labelEvery = max(1, (int) ceil(count($data) / 6));
                 @endphp
-                <circle class="chart-dot" cx="{{ round($x, 1) }}" cy="{{ round($y, 1) }}" r="3.5"><title>{{ $point['label'] }}: {{ $format === 'currency' ? 'Rp '.number_format($point['value'], 0, ',', '.') : number_format($point['value'], 0, ',', '.') }}</title></circle>
+            @php($displayValue = $format === 'currency' ? 'Rp '.number_format($point['value'], 0, ',', '.') : number_format($point['value'], 0, ',', '.'))
+            <circle class="chart-dot" cx="{{ round($x, 1) }}" cy="{{ round($y, 1) }}" r="4" tabindex="0" role="img" aria-label="{{ $point['label'] }}: {{ $displayValue }}" data-tooltip-label="{{ $point['label'] }}" data-tooltip-value="{{ $displayValue }}"><title>{{ $point['label'] }}: {{ $displayValue }}</title></circle>
                 @if($index % $labelEvery === 0 || $index === count($data) - 1)
                     <text class="chart-label" x="{{ round($x, 1) }}" y="198" text-anchor="middle">{{ $point['label'] }}</text>
                 @endif
             @endforeach
+            <g class="chart-tooltip" visibility="hidden" aria-hidden="true" pointer-events="none">
+                <rect width="154" height="42" rx="7" />
+                <text x="10" y="16">
+                    <tspan class="tooltip-label" x="10" dy="0"></tspan>
+                    <tspan class="tooltip-value" x="10" dy="16"></tspan>
+                </text>
+            </g>
         </svg>
     @else
         <div class="chart-empty">Tidak ada data pada rentang ini.</div>
