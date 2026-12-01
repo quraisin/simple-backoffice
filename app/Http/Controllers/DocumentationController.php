@@ -8,10 +8,10 @@ use Illuminate\View\View;
 
 class DocumentationController extends Controller
 {
-    /** @return array<string, array{description: string, documents: array<int, array{slug: string, title: string, file: string}>}> */
+    /** @return array<string, array{description: string, documents: array<int, array{slug: string, title: string, file?: string}>}> */
     private function groups(): array
     {
-        return [
+        $groups = [
             'General' => [
                 'description' => 'Dokumentasi umum dan requirement proyek.',
                 'documents' => [
@@ -30,6 +30,7 @@ class DocumentationController extends Controller
                 'documents' => [
                     ['slug' => 'admin-management-requirements', 'title' => 'Requirements', 'file' => 'admin-management-requirements.md'],
                     ['slug' => 'admin-management-technical', 'title' => 'Dokumentasi Teknis', 'file' => 'admin-management-technical.md'],
+                    ['slug' => 'admin-management-usage', 'title' => 'Panduan Penggunaan'],
                 ],
             ],
             'Product Management' => [
@@ -37,6 +38,7 @@ class DocumentationController extends Controller
                 'documents' => [
                     ['slug' => 'product-management-requirements', 'title' => 'Requirements', 'file' => 'product-management-requirements.md'],
                     ['slug' => 'product-management-technical', 'title' => 'Dokumentasi Teknis', 'file' => 'product-management-technical.md'],
+                    ['slug' => 'product-management-usage', 'title' => 'Panduan Penggunaan', 'file' => 'product-management-usage.md'],
                 ],
             ],
             'Product Category Management' => [
@@ -44,6 +46,7 @@ class DocumentationController extends Controller
                 'documents' => [
                     ['slug' => 'product-category-management-requirements', 'title' => 'Requirements', 'file' => 'product-category-management-requirements.md'],
                     ['slug' => 'product-category-management-technical', 'title' => 'Dokumentasi Teknis', 'file' => 'product-category-management-technical.md'],
+                    ['slug' => 'product-category-management-usage', 'title' => 'Panduan Penggunaan', 'file' => 'product-category-management-usage.md'],
                 ],
             ],
             'Customer Management' => [
@@ -51,6 +54,7 @@ class DocumentationController extends Controller
                 'documents' => [
                     ['slug' => 'customer-management-requirements', 'title' => 'Requirements', 'file' => 'customer-management-requirements.md'],
                     ['slug' => 'customer-management-technical', 'title' => 'Dokumentasi Teknis', 'file' => 'customer-management-technical.md'],
+                    ['slug' => 'customer-management-usage', 'title' => 'Panduan Penggunaan', 'file' => 'customer-management-usage.md'],
                 ],
             ],
             'Cart Management' => [
@@ -58,6 +62,7 @@ class DocumentationController extends Controller
                 'documents' => [
                     ['slug' => 'cart-management-requirements', 'title' => 'Requirements', 'file' => 'cart-management-requirements.md'],
                     ['slug' => 'cart-management-technical', 'title' => 'Dokumentasi Teknis', 'file' => 'cart-management-technical.md'],
+                    ['slug' => 'cart-management-usage', 'title' => 'Panduan Penggunaan', 'file' => 'cart-management-usage.md'],
                 ],
             ],
             'Orders Management' => [
@@ -65,6 +70,7 @@ class DocumentationController extends Controller
                 'documents' => [
                     ['slug' => 'orders-management-requirements', 'title' => 'Requirements', 'file' => 'orders-management-requirements.md'],
                     ['slug' => 'orders-management-technical', 'title' => 'Dokumentasi Teknis', 'file' => 'orders-management-technical.md'],
+                    ['slug' => 'orders-management-usage', 'title' => 'Panduan Penggunaan', 'file' => 'orders-management-usage.md'],
                 ],
             ],
             'Dashboard Features' => [
@@ -72,9 +78,19 @@ class DocumentationController extends Controller
                 'documents' => [
                     ['slug' => 'dashboard-features-requirements', 'title' => 'Requirements', 'file' => 'dashboard-features-requirements.md'],
                     ['slug' => 'dashboard-features-technical', 'title' => 'Dokumentasi Teknis', 'file' => 'dashboard-features-technical.md'],
+                    ['slug' => 'dashboard-features-usage', 'title' => 'Panduan Penggunaan', 'file' => 'dashboard-features-usage.md'],
                 ],
             ],
         ];
+
+        foreach ($groups as &$group) {
+            usort($group['documents'], fn (array $left, array $right): int =>
+                (str_ends_with($left['slug'], '-usage') ? 1 : 0) <=> (str_ends_with($right['slug'], '-usage') ? 1 : 0)
+            );
+        }
+        unset($group);
+
+        return $groups;
     }
 
     public function index(): View
@@ -93,10 +109,19 @@ class DocumentationController extends Controller
             ->keys()
             ->first();
 
+        if ($slug === 'admin-management-usage') {
+            return view('documentation.show', [
+                'groups' => $groups,
+                'document' => $document,
+                'activeCategory' => $activeCategory,
+                'markdownHtml' => null,
+            ]);
+        }
+
         $markdown = file_get_contents(base_path('docs/'.$document['file']));
         abort_if($markdown === false, 404);
 
-        $filenameToSlug = $documents->mapWithKeys(fn (array $item) => [$item['file'] => $item['slug']]);
+        $filenameToSlug = $documents->filter(fn (array $item) => isset($item['file']))->mapWithKeys(fn (array $item) => [$item['file'] => $item['slug']]);
         $markdown = preg_replace_callback('/\]\(([^)\s]+\.md)(#[^)]+)?\)/', function (array $matches) use ($filenameToSlug): string {
             $filename = basename($matches[1]);
             $targetSlug = $filenameToSlug->get($filename);

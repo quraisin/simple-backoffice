@@ -47,7 +47,7 @@
         <section class="panel docs-intro">
             <p class="eyebrow">Pusat Dokumentasi</p>
             <h2>Kenali proyek ini</h2>
-            <p class="muted">Pilih kategori fitur untuk membaca requirements dan dokumentasi teknis. Dokumen ditampilkan langsung dari sumber Markdown proyek sehingga isinya mengikuti dokumentasi terbaru.</p>
+            <p class="muted">Pilih kategori fitur untuk membaca panduan penggunaan, requirements, dan dokumentasi teknis. Dokumen ditampilkan langsung dari sumber Markdown proyek sehingga isinya mengikuti dokumentasi terbaru.</p>
             <div class="docs-groups">
                 @foreach ($groups as $category => $group)
                     <article class="docs-group">
@@ -64,4 +64,5 @@
             <p class="docs-copyright">© 2026 Quraisenterprise. All rights reserved.</p>
         </section>
     </div>
+
 @endsection
