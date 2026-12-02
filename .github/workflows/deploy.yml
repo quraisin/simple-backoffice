@@ -42,6 +42,6 @@ jobs:
             php artisan reverb:restart
             php artisan queue:restart
             sudo /usr/bin/supervisorctl restart all
-            sudo /usr/sbin/service php8.3-fpm reload
+            sudo /usr/sbin/service php8.4-fpm reload
 
             php artisan up
