@@ -28,7 +28,7 @@ jobs:
 
             composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
             npm ci
-            npm run build
+            NODE_OPTIONS="--dns-result-order=ipv4first" npm run build
 
             php artisan migrate --force
             php artisan permission:cache-reset
@@ -38,10 +38,5 @@ jobs:
             php artisan route:cache
             php artisan view:cache
             php artisan event:cache
-
-            php artisan reverb:restart
-            php artisan queue:restart
-            sudo /usr/bin/supervisorctl restart all
-            sudo /usr/sbin/service php8.4-fpm reload
 
             php artisan up
