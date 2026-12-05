@@ -18,13 +18,45 @@ class GenerateOrdersSample extends Command
     private const GENERATOR_TAG = 'dashboard-existing-customer-transactions-v1';
 
     protected $signature = 'dashboard:generate-orders-sample
+        {--orders= : Number of sample orders to create (1-1000; requires --customers)}
+        {--customers= : Number of existing customers to involve (1-1000)}
         {--from=2026-10-20 : First inclusive created_at date}
         {--to=2026-10-30 : Last inclusive created_at date}';
 
-    protected $description = 'Generate 10 sample carts and orders for 5 randomly selected existing customers';
+    protected $description = 'Generate sample orders for randomly selected existing customers';
 
     public function handle(): int
     {
+        $ordersOption = $this->option('orders');
+        $customersOption = $this->option('customers');
+
+        if ($ordersOption !== null && $customersOption === null) {
+            $this->error('Option --orders must be used together with --customers. Example: --orders=20 --customers=8.');
+
+            return self::FAILURE;
+        }
+
+        $orderCount = $ordersOption === null ? 10 : filter_var($ordersOption, FILTER_VALIDATE_INT);
+        $customerCount = $customersOption === null ? 5 : filter_var($customersOption, FILTER_VALIDATE_INT);
+
+        if ($orderCount === false || $orderCount < 1 || $orderCount > 1000) {
+            $this->error('Option --orders must be an integer between 1 and 1000.');
+
+            return self::FAILURE;
+        }
+
+        if ($customerCount === false || $customerCount < 1 || $customerCount > 1000) {
+            $this->error('Option --customers must be an integer between 1 and 1000.');
+
+            return self::FAILURE;
+        }
+
+        if ($customerCount > $orderCount) {
+            $this->error("The customer count ({$customerCount}) cannot exceed the order count ({$orderCount}); every selected customer must receive at least one order.");
+
+            return self::FAILURE;
+        }
+
         try {
             $from = CarbonImmutable::parse($this->option('from'), config('app.timezone'))->startOfDay();
             $to = CarbonImmutable::parse($this->option('to'), config('app.timezone'))->endOfDay();
@@ -43,9 +75,9 @@ class GenerateOrdersSample extends Command
             return self::FAILURE;
         }
 
-        $eligibleCustomers = Customer::query()->where('created_at', '<=', $to)->inRandomOrder()->limit(5)->get();
-        if ($eligibleCustomers->count() < 5) {
-            $this->error('At least five non-deleted customers created on or before the end date are required.');
+        $eligibleCustomers = Customer::query()->where('created_at', '<=', $to)->inRandomOrder()->limit($customerCount)->get();
+        if ($eligibleCustomers->count() < $customerCount) {
+            $this->error("At least {$customerCount} non-deleted customers created on or before the end date are required.");
             return self::FAILURE;
         }
 
@@ -57,12 +89,19 @@ class GenerateOrdersSample extends Command
 
         $statusCounts = ['paid' => 0, 'processing' => 0, 'cancelled' => 0];
         $selectedCustomerIds = $eligibleCustomers->modelKeys();
+        $ordersPerCustomer = array_fill(0, $customerCount, intdiv($orderCount, $customerCount));
+        $extraOrders = $orderCount % $customerCount;
+        $customerIndexes = range(0, $customerCount - 1);
+        shuffle($customerIndexes);
+        for ($index = 0; $index < $extraOrders; $index++) {
+            $ordersPerCustomer[$customerIndexes[$index]]++;
+        }
 
-        DB::transaction(function () use ($eligibleCustomers, $products, $from, $to, &$statusCounts) {
-            foreach ($eligibleCustomers as $customer) {
+        DB::transaction(function () use ($eligibleCustomers, $products, $from, $to, $ordersPerCustomer, &$statusCounts) {
+            foreach ($eligibleCustomers as $customerIndex => $customer) {
                 $customerCreatedAt = CarbonImmutable::parse($customer->created_at)->max($from);
 
-                for ($cartIndex = 0; $cartIndex < 2; $cartIndex++) {
+                for ($cartIndex = 0; $cartIndex < $ordersPerCustomer[$customerIndex]; $cartIndex++) {
                     $cartCreatedAt = $this->randomDateTime($customerCreatedAt, $to);
                     $cart = Cart::create(['customer_id' => $customer->id, 'status' => 'active']);
                     DB::table('carts')->where('id', $cart->id)->update([
@@ -177,7 +216,7 @@ class GenerateOrdersSample extends Command
             }
         });
 
-        $this->info('Generated exactly 10 carts and 10 orders for 5 randomly selected existing customers.');
+        $this->info("Generated {$orderCount} carts and {$orderCount} orders for {$customerCount} randomly selected existing customers.");
         $this->line("Customer IDs: ".implode(', ', $selectedCustomerIds));
         $this->line("Order statuses: paid {$statusCounts['paid']}, processing {$statusCounts['processing']}, cancelled {$statusCounts['cancelled']}.");
         $this->line("created_at range: {$from->toDateString()} through {$to->toDateString()} (Asia/Jakarta)");

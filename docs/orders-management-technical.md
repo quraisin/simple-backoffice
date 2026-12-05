@@ -56,13 +56,22 @@ Customer detail menampilkan riwayat order berdasarkan `customer_id`, termasuk or
 
 ## Generate sample orders
 
-Command `dashboard:generate-orders-sample` membuat 10 cart dan 10 order untuk 5 customer aktif yang dipilih secara acak dari database. Setiap customer menerima dua cart; semua cart menjadi inactive karena masing-masing mempunyai order. Status order dipilih acak dari `paid`, `processing`, dan `cancelled`. Produk harus tersedia dan aktif. Command membuat audit sample, tidak mengubah stok/stock movement, dan menolak dijalankan ulang setelah berhasil agar data tidak terduplikasi.
+Command `dashboard:generate-orders-sample` membuat data transaksi sintetis untuk statistik. Setiap order memiliki satu cart. Order dibagi sedekat mungkin merata ke customer terpilih, dan setiap customer menerima minimal satu order. Status order dipilih secara acak dari `paid`, `processing`, dan `cancelled`. Produk aktif harus tersedia. Command menulis audit sample, tidak mengubah stok/stock movement, dan menolak dijalankan ulang setelah berhasil agar data tidak terduplikasi.
 
-Tanggal `created_at` secara default berada pada 20–30 Oktober 2026. Gunakan `--from` dan `--to` untuk menentukan rentang tanggal lain; customer yang dipilih harus sudah dibuat sebelum akhir rentang.
+| Opsi | Default | Fungsi dan aturan |
+| --- | --- | --- |
+| `--orders` | `10` | Jumlah order dan cart yang dibuat; bilangan bulat 1–1000. Jika opsi ini diisi, `--customers` juga wajib diisi. |
+| `--customers` | `5` | Jumlah customer aktif yang dipilih acak; bilangan bulat 1–1000 dan tidak boleh lebih besar dari jumlah order. |
+| `--from` | `2026-10-20` | Tanggal awal `created_at`, inklusif, format `YYYY-MM-DD`. |
+| `--to` | `2026-10-30` | Tanggal akhir `created_at`, inklusif, format `YYYY-MM-DD`. Harus sama dengan atau setelah `--from`. Customer yang dipilih harus sudah dibuat paling lambat pada akhir tanggal ini. |
+
+Tanpa opsi, command membuat 10 order untuk 5 customer dalam rentang 20–30 Oktober 2026. Opsi tanggal dapat digunakan sendiri atau bersama opsi jumlah.
 
 ```sh
 php artisan dashboard:generate-orders-sample
-php artisan dashboard:generate-orders-sample --from=2026-10-20 --to=2026-10-30
+php artisan dashboard:generate-orders-sample --orders=20 --customers=8
+php artisan dashboard:generate-orders-sample --from=2026-11-01 --to=2026-11-15
+php artisan dashboard:generate-orders-sample --orders=20 --customers=8 --from=2026-11-01 --to=2026-11-15
 ```
 
 ## File utama
