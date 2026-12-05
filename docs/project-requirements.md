@@ -77,6 +77,8 @@ Detail requirement Authentication dan Authorization berada di [authentication-au
 - 2026-12-05: `dashboard:generate-sample-data` disederhanakan agar hanya membuat 10 customer dengan `created_at` acak dalam rentang hari ini sampai tiga bulan sebelumnya.
 - 2026-12-05: Command sample order diubah namanya menjadi `dashboard:generate-orders-sample`; dokumentasi command dipindahkan ke dokumentasi teknis Orders.
 - 2026-12-05: `dashboard:generate-orders-sample` menerima opsi jumlah order dan customer yang dilibatkan.
+- 2026-12-05: Command `dashboard:generate-products-sample` ditambahkan untuk membuat produk aktif sintetis dengan stok awal tercatat pada stock movement.
+- 2026-12-05: Command `dashboard:generate-product-categories-sample` ditambahkan; generator produk kini mensyaratkan kategori tersedia dan menautkan produk dengan aturan `ProductCategorySeeder`.
 - 2026-11-30: Command tambahan untuk membuat 10 cart dan 10 order pada 5 customer existing ditambahkan guna memperkaya statistik Oktober 2026.
 - 2026-12-01: Portal Documentation ditambahkan ke dashboard dengan kategori General dan kategori tiap fitur; session handoff dikecualikan dari menu dan seluruh dokumen diberi copyright Quraisenterprise.
 

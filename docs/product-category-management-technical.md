@@ -75,10 +75,12 @@ Kategori dapat menjadi root atau child. Parent harus root; kategori child tidak 
 
 Seeder menautkan setiap produk yang ada (termasuk soft-deleted) ke sedikitnya 2 kategori, menggunakan `syncWithoutDetaching` agar aman dijalankan ulang tanpa menghapus relasi tambahan.
 
+Command `dashboard:generate-product-categories-sample` menjalankan seeder ini agar sample category dapat dibuat dari Artisan tanpa memanggil `db:seed` secara langsung. Command membuat atau memulihkan 12 kategori sample dan menerapkan aturan relasi seeder ke produk yang sudah ada.
+
 ```sh
 php artisan migrate
 php artisan db:seed --class='Database\\Seeders\\DatabaseSeeder'
-php artisan db:seed --class='Database\\Seeders\\ProductCategorySeeder'
+php artisan dashboard:generate-product-categories-sample
 ```
 
 ## File utama
@@ -90,6 +92,7 @@ php artisan db:seed --class='Database\\Seeders\\ProductCategorySeeder'
 - `app/Services/ProductCategoryAuditLogger.php`
 - `database/migrations/2026_11_26_140000_create_product_categories_tables.php`
 - `database/seeders/ProductCategorySeeder.php`
+- `app/Console/Commands/GenerateProductCategoriesSample.php`
 - `database/seeders/DatabaseSeeder.php`
 - `app/Support/PermissionCatalog.php`
 - `app/Http/Controllers/ProductController.php`

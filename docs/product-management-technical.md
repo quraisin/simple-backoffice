@@ -91,6 +91,14 @@ Seeder opsional `SampleProductSeeder` membuat atau memperbarui sepuluh produk de
 php artisan db:seed --class='Database\\Seeders\\SampleProductSeeder'
 ```
 
+Untuk membuat data produk baru dengan jumlah yang dapat ditentukan, gunakan command `dashboard:generate-products-sample`. Pastikan kategori produk sudah ada lebih dahulu; jika belum, jalankan `dashboard:generate-product-categories-sample`. Jika tidak ada kategori aktif, command produk berhenti dan menampilkan instruksi tersebut. Secara default command membuat 10 produk; opsi `--products` menerima jumlah 1–1000. Produk dibuat dengan status aktif, SKU `SAMPLE-PRD-` dan kode angka unik, harga dan promo acak, serta stok awal 8–60 yang dicatat melalui `ProductStockService` sebagai stock movement. Relasi kategori memakai aturan `ProductCategorySeeder`: dua kategori dipilih berdasarkan urutan product dan kategori, lalu ditambahkan tanpa melepas relasi yang ada. Command tidak memerlukan Faker atau akses jaringan, dan tidak membuat gambar.
+
+```sh
+php artisan dashboard:generate-product-categories-sample
+php artisan dashboard:generate-products-sample
+php artisan dashboard:generate-products-sample --products=25
+```
+
 ## Stok dan integrasi Orders
 
 `ProductStockService` mengubah stok dalam transaksi dengan `lockForUpdate`, menolak saldo negatif, menyimpan movement, dan membuat audit event. Penyesuaian manual dilakukan dari halaman detail: pilih stok masuk atau keluar, masukkan jumlah positif, isi catatan secara opsional, lalu simpan. Movement merekam saldo sebelum/sesudah, pelaku, waktu, dan sumber.
@@ -122,6 +130,7 @@ Audit dapat dilihat di halaman detail produk atau `/products/audit`.
 - `database/migrations/2026_11_25_130000_create_products_and_related_tables.php`
 - `database/seeders/DatabaseSeeder.php`
 - `database/seeders/SampleProductSeeder.php`
+- `app/Console/Commands/GenerateProductsSample.php`
 - `resources/views/products/`
 - `resources/views/layouts/admin.blade.php`
 
