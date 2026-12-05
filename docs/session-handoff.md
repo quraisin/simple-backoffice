@@ -23,7 +23,7 @@ Tanggal pembaruan: 2026-11-30 (Asia/Jakarta)
 7. Orders Management — selesai; requirements dan technical docs final tersedia.
 8. Dashboard Features — selesai; requirements dan technical docs tersedia.
 
-Data statistik sintetis untuk rentang 20–30 Oktober 2026 telah dibuat melalui `dashboard:generate-sample-data`: 50 customer, 96 cart, 84 order, dan 207 item order. Jalankan rentang kustom yang sama di Dashboard untuk melihat grafik; detail generator ada di dokumentasi teknis Customer Management.
+Dataset historis untuk rentang 20–30 Oktober 2026 sebelumnya dibuat melalui `dashboard:generate-sample-data`: 50 customer, 96 cart, 84 order, dan 207 item order. Perilaku command saat ini telah diubah: hanya membuat 10 customer dengan `created_at` acak dari hari ini sampai tiga bulan sebelumnya. Detail generator ada di dokumentasi teknis Customer Management.
 
 Tambahan, `dashboard:generate-customer-transactions` membuat 10 cart dan 10 order pada 5 customer existing secara acak (dua cart/order per customer), dengan status order acak; hasil terbaru berstatus paid 5, processing 3, dan cancelled 2.
 

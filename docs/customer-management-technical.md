@@ -48,16 +48,13 @@ Validasi form mewajibkan nama maksimal 255 karakter, email valid/unik, dan nomor
 
 ## Data sintetis untuk statistik dashboard
 
-Artisan command `dashboard:generate-sample-data` menghasilkan customer, cart, item cart, order, dan snapshot item order bertanggal untuk pengujian grafik/kartu dashboard. Command bukan seeder dan tidak dimasukkan ke `DatabaseSeeder`.
-
-Default command membuat 50 customer, masing-masing dengan 1–3 cart. Cart checkout menghasilkan order dengan status campuran `paid`, `processing`, dan `cancelled`; sebagian customer di-soft-delete untuk mengisi filter status customer. Semua `created_at` customer/cart/order/item berada di rentang tanggal inklusif yang diberikan. Perintah memakai produk berstatus aktif yang tersedia pada database.
+Artisan command `dashboard:generate-sample-data` hanya menghasilkan 10 customer untuk pengujian statistik dashboard. `created_at` setiap customer diacak sepanjang rentang inklusif dari awal hari tiga bulan sebelum hari ini hingga akhir hari ini, mengikuti timezone aplikasi. Command bukan seeder dan tidak dimasukkan ke `DatabaseSeeder`.
 
 ```sh
 php artisan dashboard:generate-sample-data
-php artisan dashboard:generate-sample-data --customers=100 --from=2026-10-20 --to=2026-10-30
 ```
 
-Email customer sintetis memakai prefix `dashstat-YYYYMM-` dan domain `@example.test`. Prefix berdasarkan bulan `--from` berfungsi sebagai penanda dan mencegah command dijalankan ulang menggandakan dataset. Jalankan dashboard dengan rentang kustom 20–30 Oktober 2026 (atau rentang yang dipakai saat generate) untuk melihat grafiknya. Command membuat snapshot order dan item tanpa menjalankan checkout; stok produk, stock movement, dan audit operasional tidak berubah. Data ini ditujukan untuk statistik dashboard, bukan simulasi pembukuan atau pengujian alur checkout.
+Email customer sintetis memakai prefix `dashstat-customer-YYYYMM-` (bulan saat command dijalankan) dan domain `@example.test`. Prefix berfungsi sebagai penanda dan mencegah command dijalankan ulang menggandakan dataset pada bulan yang sama. Command tidak membuat cart/order dan tidak memerlukan produk aktif.
 
 Command tambahan `dashboard:generate-customer-transactions` membuat tepat 10 cart dan 10 order untuk 5 customer aktif yang dipilih secara acak dari database. Secara default timestamp dibuat pada 20–30 Oktober 2026, dengan syarat customer sudah dibuat sebelum akhir rentang. Setiap customer menerima dua cart; semua cart berstatus inactive karena masing-masing mempunyai order. Status order dipilih acak dari `paid`, `processing`, dan `cancelled`. Command menulis audit sample untuk cart/order dan memberi tag unik pada metadata order agar pengulangan command tidak menggandakan data. Produk harus tersedia dan aktif; stok/stock movement tetap tidak berubah.
 
