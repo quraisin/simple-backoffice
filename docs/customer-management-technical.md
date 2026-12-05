@@ -54,7 +54,7 @@ Artisan command `dashboard:generate-sample-data` hanya menghasilkan 10 customer 
 php artisan dashboard:generate-sample-data
 ```
 
-Email customer sintetis memakai prefix `dashstat-customer-YYYYMM-` (bulan saat command dijalankan) dan domain `@example.test`. Prefix berfungsi sebagai penanda dan mencegah command dijalankan ulang menggandakan dataset pada bulan yang sama. Command tidak membuat cart/order dan tidak memerlukan produk aktif.
+Email customer sintetis memakai format `dashstat-customer-12345@email.com` dengan kode angka 5 digit unik untuk tiap customer. Kode diperiksa agar tidak bentrok dengan email yang sudah tersimpan. Nama dibuat dari daftar lokal dan tidak bergantung pada Faker, yang biasanya tidak dipasang di production. Command tidak membuat cart/order dan tidak memerlukan produk aktif.
 
 Command tambahan `dashboard:generate-customer-transactions` membuat tepat 10 cart dan 10 order untuk 5 customer aktif yang dipilih secara acak dari database. Secara default timestamp dibuat pada 20–30 Oktober 2026, dengan syarat customer sudah dibuat sebelum akhir rentang. Setiap customer menerima dua cart; semua cart berstatus inactive karena masing-masing mempunyai order. Status order dipilih acak dari `paid`, `processing`, dan `cancelled`. Command menulis audit sample untuk cart/order dan memberi tag unik pada metadata order agar pengulangan command tidak menggandakan data. Produk harus tersedia dan aktif; stok/stock movement tetap tidak berubah.
 
