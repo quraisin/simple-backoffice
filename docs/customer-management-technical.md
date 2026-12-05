@@ -57,12 +57,6 @@ php artisan dashboard:generate-sample-data --customers=100
 
 Email customer sintetis memakai format `dashstat-customer-12345@email.com` dengan kode angka 5 digit unik untuk tiap customer. Kode diperiksa agar tidak bentrok dengan email yang sudah tersimpan. Nama dibuat dari daftar lokal dan tidak bergantung pada Faker, yang biasanya tidak dipasang di production. Command tidak membuat cart/order dan tidak memerlukan produk aktif.
 
-Command tambahan `dashboard:generate-customer-transactions` membuat tepat 10 cart dan 10 order untuk 5 customer aktif yang dipilih secara acak dari database. Secara default timestamp dibuat pada 20–30 Oktober 2026, dengan syarat customer sudah dibuat sebelum akhir rentang. Setiap customer menerima dua cart; semua cart berstatus inactive karena masing-masing mempunyai order. Status order dipilih acak dari `paid`, `processing`, dan `cancelled`. Command menulis audit sample untuk cart/order dan memberi tag unik pada metadata order agar pengulangan command tidak menggandakan data. Produk harus tersedia dan aktif; stok/stock movement tetap tidak berubah.
-
-```sh
-php artisan dashboard:generate-customer-transactions
-```
-
 ## File utama
 
 - `routes/web.php`
@@ -71,7 +65,6 @@ php artisan dashboard:generate-customer-transactions
 - `app/Models/CustomerAudit.php`
 - `app/Services/CustomerAuditLogger.php`
 - `app/Console/Commands/GenerateDashboardSampleData.php`
-- `app/Console/Commands/GenerateExistingCustomerTransactions.php`
 - `app/Support/PermissionCatalog.php`
 - `database/migrations/2026_11_30_100000_create_customer_audits_table.php`
 - `database/migrations/2026_11_30_110000_make_customer_email_unique.php`

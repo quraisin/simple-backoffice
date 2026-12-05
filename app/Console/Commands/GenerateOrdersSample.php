@@ -13,11 +13,11 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-class GenerateExistingCustomerTransactions extends Command
+class GenerateOrdersSample extends Command
 {
     private const GENERATOR_TAG = 'dashboard-existing-customer-transactions-v1';
 
-    protected $signature = 'dashboard:generate-customer-transactions
+    protected $signature = 'dashboard:generate-orders-sample
         {--from=2026-10-20 : First inclusive created_at date}
         {--to=2026-10-30 : Last inclusive created_at date}';
 
@@ -39,7 +39,7 @@ class GenerateExistingCustomerTransactions extends Command
         }
 
         if (OrderAudit::query()->where('event', 'order.created')->whereJsonContains('metadata->generator_tag', self::GENERATOR_TAG)->exists()) {
-            $this->error('This customer transaction sample has already been generated. No records were changed.');
+            $this->error('This order sample has already been generated. No records were changed.');
             return self::FAILURE;
         }
 

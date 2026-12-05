@@ -54,6 +54,17 @@ Audit `order.created`, `order.paid`, dan `order.cancelled` menyimpan actor, refe
 
 Customer detail menampilkan riwayat order berdasarkan `customer_id`, termasuk order soft-deleted. Route `orders.show` memakai route binding `withTrashed()` agar tautan detail dari riwayat tetap dapat dibuka; akses tetap memerlukan `orders.view`.
 
+## Generate sample orders
+
+Command `dashboard:generate-orders-sample` membuat 10 cart dan 10 order untuk 5 customer aktif yang dipilih secara acak dari database. Setiap customer menerima dua cart; semua cart menjadi inactive karena masing-masing mempunyai order. Status order dipilih acak dari `paid`, `processing`, dan `cancelled`. Produk harus tersedia dan aktif. Command membuat audit sample, tidak mengubah stok/stock movement, dan menolak dijalankan ulang setelah berhasil agar data tidak terduplikasi.
+
+Tanggal `created_at` secara default berada pada 20–30 Oktober 2026. Gunakan `--from` dan `--to` untuk menentukan rentang tanggal lain; customer yang dipilih harus sudah dibuat sebelum akhir rentang.
+
+```sh
+php artisan dashboard:generate-orders-sample
+php artisan dashboard:generate-orders-sample --from=2026-10-20 --to=2026-10-30
+```
+
 ## File utama
 
 - Routes: `routes/web.php`
@@ -62,6 +73,7 @@ Customer detail menampilkan riwayat order berdasarkan `customer_id`, termasuk or
 - Service: `app/Services/OrderAuditLogger.php`, `ProductStockService.php`
 - Permission/seeder: `app/Support/PermissionCatalog.php`, `database/seeders/DatabaseSeeder.php`
 - Migration: `database/migrations/2026_11_26_170000_create_orders_tables.php`
+- Sample data command: `app/Console/Commands/GenerateOrdersSample.php`
 - Views: `resources/views/orders/`, `resources/views/carts/show.blade.php`, `resources/views/layouts/admin.blade.php`
 - Requirements: `docs/orders-management-requirements.md`
 
