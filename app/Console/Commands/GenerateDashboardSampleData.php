@@ -9,17 +9,25 @@ use Illuminate\Support\Facades\DB;
 
 class GenerateDashboardSampleData extends Command
 {
-    protected $signature = 'dashboard:generate-sample-data';
+    protected $signature = 'dashboard:generate-sample-data
+        {--customers=10 : Number of sample customers to create (1-1000)}';
 
-    protected $description = 'Generate 10 synthetic customers for dashboard statistics';
+    protected $description = 'Generate synthetic customers for dashboard statistics';
 
     public function handle(): int
     {
+        $customerCount = filter_var($this->option('customers'), FILTER_VALIDATE_INT);
+        if ($customerCount === false || $customerCount < 1 || $customerCount > 1000) {
+            $this->error('Option --customers must be an integer between 1 and 1000.');
+
+            return self::FAILURE;
+        }
+
         $today = CarbonImmutable::today(config('app.timezone'));
         $from = $today->subMonthsNoOverflow(3)->startOfDay();
         $to = $today->endOfDay();
         $codes = [];
-        while (count($codes) < 10) {
+        while (count($codes) < $customerCount) {
             $code = (string) random_int(10000, 99999);
             $email = "dashstat-customer-{$code}@email.com";
 
@@ -28,8 +36,8 @@ class GenerateDashboardSampleData extends Command
             }
         }
 
-        DB::transaction(function () use ($from, $to, $codes): void {
-            for ($index = 1; $index <= 10; $index++) {
+        DB::transaction(function () use ($from, $to, $codes, $customerCount): void {
+            for ($index = 1; $index <= $customerCount; $index++) {
                 $createdAt = $this->randomDateTime($from, $to);
                 $customer = Customer::create([
                     'name' => $this->randomName(),
@@ -44,7 +52,7 @@ class GenerateDashboardSampleData extends Command
             }
         });
 
-        $this->info('Generated 10 customers.');
+        $this->info("Generated {$customerCount} customers.");
         $this->line("created_at range: {$from->toDateString()} through {$to->toDateString()} (Asia/Jakarta)");
 
         return self::SUCCESS;

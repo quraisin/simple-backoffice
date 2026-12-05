@@ -48,10 +48,11 @@ Validasi form mewajibkan nama maksimal 255 karakter, email valid/unik, dan nomor
 
 ## Data sintetis untuk statistik dashboard
 
-Artisan command `dashboard:generate-sample-data` hanya menghasilkan 10 customer untuk pengujian statistik dashboard. `created_at` setiap customer diacak sepanjang rentang inklusif dari awal hari tiga bulan sebelum hari ini hingga akhir hari ini, mengikuti timezone aplikasi. Command bukan seeder dan tidak dimasukkan ke `DatabaseSeeder`.
+Artisan command `dashboard:generate-sample-data` menghasilkan 10 customer secara default untuk pengujian statistik dashboard. Jumlahnya dapat diatur melalui opsi `--customers` (1–1000). `created_at` setiap customer diacak sepanjang rentang inklusif dari awal hari tiga bulan sebelum hari ini hingga akhir hari ini, mengikuti timezone aplikasi. Command bukan seeder dan tidak dimasukkan ke `DatabaseSeeder`.
 
 ```sh
 php artisan dashboard:generate-sample-data
+php artisan dashboard:generate-sample-data --customers=100
 ```
 
 Email customer sintetis memakai format `dashstat-customer-12345@email.com` dengan kode angka 5 digit unik untuk tiap customer. Kode diperiksa agar tidak bentrok dengan email yang sudah tersimpan. Nama dibuat dari daftar lokal dan tidak bergantung pada Faker, yang biasanya tidak dipasang di production. Command tidak membuat cart/order dan tidak memerlukan produk aktif.
