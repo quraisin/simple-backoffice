@@ -20,8 +20,8 @@ class GenerateOrdersSample extends Command
     protected $signature = 'dashboard:generate-orders-sample
         {--orders= : Number of sample orders to create (1-1000; requires --customers)}
         {--customers= : Number of existing customers to involve (1-1000)}
-        {--from=2026-10-20 : First inclusive created_at date}
-        {--to=2026-10-30 : Last inclusive created_at date}';
+        {--from= : First inclusive created_at date; defaults to two months ago}
+        {--to= : Last inclusive created_at date; defaults to today}';
 
     protected $description = 'Generate sample orders for randomly selected existing customers';
 
@@ -57,15 +57,19 @@ class GenerateOrdersSample extends Command
             return self::FAILURE;
         }
 
+        $today = CarbonImmutable::today(config('app.timezone'));
+        $fromOption = $this->option('from') ?? $today->subMonthsNoOverflow(2)->toDateString();
+        $toOption = $this->option('to') ?? $today->toDateString();
+
         try {
-            $from = CarbonImmutable::parse($this->option('from'), config('app.timezone'))->startOfDay();
-            $to = CarbonImmutable::parse($this->option('to'), config('app.timezone'))->endOfDay();
+            $from = CarbonImmutable::parse($fromOption, config('app.timezone'))->startOfDay();
+            $to = CarbonImmutable::parse($toOption, config('app.timezone'))->endOfDay();
         } catch (\Throwable) {
             $this->error('Options --from and --to must be valid dates in YYYY-MM-DD format.');
             return self::FAILURE;
         }
 
-        if ($from->toDateString() !== $this->option('from') || $to->toDateString() !== $this->option('to') || $from->greaterThan($to)) {
+        if ($from->toDateString() !== $fromOption || $to->toDateString() !== $toOption || $from->greaterThan($to)) {
             $this->error('Use valid YYYY-MM-DD dates and ensure --from is on or before --to.');
             return self::FAILURE;
         }

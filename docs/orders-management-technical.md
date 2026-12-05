@@ -62,10 +62,10 @@ Command `dashboard:generate-orders-sample` membuat data transaksi sintetis untuk
 | --- | --- | --- |
 | `--orders` | `10` | Jumlah order dan cart yang dibuat; bilangan bulat 1–1000. Jika opsi ini diisi, `--customers` juga wajib diisi. |
 | `--customers` | `5` | Jumlah customer aktif yang dipilih acak; bilangan bulat 1–1000 dan tidak boleh lebih besar dari jumlah order. |
-| `--from` | `2026-10-20` | Tanggal awal `created_at`, inklusif, format `YYYY-MM-DD`. |
-| `--to` | `2026-10-30` | Tanggal akhir `created_at`, inklusif, format `YYYY-MM-DD`. Harus sama dengan atau setelah `--from`. Customer yang dipilih harus sudah dibuat paling lambat pada akhir tanggal ini. |
+| `--from` | Awal hari dua bulan sebelum hari ini | Tanggal awal `created_at`, inklusif, format `YYYY-MM-DD`. |
+| `--to` | Hari ini | Tanggal akhir `created_at`, inklusif, format `YYYY-MM-DD`. Harus sama dengan atau setelah `--from`. Customer yang dipilih harus sudah dibuat paling lambat pada akhir tanggal ini. |
 
-Tanpa opsi, command membuat 10 order untuk 5 customer dalam rentang 20–30 Oktober 2026. Opsi tanggal dapat digunakan sendiri atau bersama opsi jumlah.
+Tanpa `--from` dan `--to`, command mengacak waktu pembuatan cart/order dari awal hari dua bulan sebelum hari ini hingga akhir hari ini (timezone aplikasi). Jumlah default tetap 10 order untuk 5 customer. Opsi tanggal dapat digunakan sendiri atau bersama opsi jumlah; jika hanya satu batas diberikan, batas lainnya tetap memakai default dinamisnya.
 
 ```sh
 php artisan dashboard:generate-orders-sample
