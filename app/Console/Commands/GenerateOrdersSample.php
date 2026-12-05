@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 
 class GenerateOrdersSample extends Command
 {
-    private const GENERATOR_TAG = 'dashboard-existing-customer-transactions-v1';
+    private const GENERATOR_TAG = 'dashboard-orders-sample-v1';
 
     protected $signature = 'dashboard:generate-orders-sample
         {--orders= : Number of sample orders to create (1-1000; requires --customers)}
@@ -74,11 +74,6 @@ class GenerateOrdersSample extends Command
             return self::FAILURE;
         }
 
-        if (OrderAudit::query()->where('event', 'order.created')->whereJsonContains('metadata->generator_tag', self::GENERATOR_TAG)->exists()) {
-            $this->error('This order sample has already been generated. No records were changed.');
-            return self::FAILURE;
-        }
-
         $eligibleCustomers = Customer::query()->where('created_at', '<=', $to)->inRandomOrder()->limit($customerCount)->get();
         if ($eligibleCustomers->count() < $customerCount) {
             $this->error("At least {$customerCount} non-deleted customers created on or before the end date are required.");
@@ -93,6 +88,7 @@ class GenerateOrdersSample extends Command
 
         $statusCounts = ['paid' => 0, 'processing' => 0, 'cancelled' => 0];
         $selectedCustomerIds = $eligibleCustomers->modelKeys();
+        $generatorTag = self::GENERATOR_TAG.'-'.Str::uuid();
         $ordersPerCustomer = array_fill(0, $customerCount, intdiv($orderCount, $customerCount));
         $extraOrders = $orderCount % $customerCount;
         $customerIndexes = range(0, $customerCount - 1);
@@ -101,7 +97,7 @@ class GenerateOrdersSample extends Command
             $ordersPerCustomer[$customerIndexes[$index]]++;
         }
 
-        DB::transaction(function () use ($eligibleCustomers, $products, $from, $to, $ordersPerCustomer, &$statusCounts) {
+        DB::transaction(function () use ($eligibleCustomers, $products, $from, $to, $ordersPerCustomer, $generatorTag, &$statusCounts) {
             foreach ($eligibleCustomers as $customerIndex => $customer) {
                 $customerCreatedAt = CarbonImmutable::parse($customer->created_at)->max($from);
 
@@ -200,7 +196,7 @@ class GenerateOrdersSample extends Command
                         'actor_user_id' => null,
                         'event' => 'order.created',
                         'metadata' => [
-                            'generator_tag' => self::GENERATOR_TAG,
+                            'generator_tag' => $generatorTag,
                             'status' => $status,
                             'customer' => ['name' => $customer->name, 'email' => $customer->email, 'phone' => $customer->phone_number],
                             'subtotal' => $subtotal,
@@ -222,6 +218,7 @@ class GenerateOrdersSample extends Command
 
         $this->info("Generated {$orderCount} carts and {$orderCount} orders for {$customerCount} randomly selected existing customers.");
         $this->line("Customer IDs: ".implode(', ', $selectedCustomerIds));
+        $this->line("Batch tag: {$generatorTag}");
         $this->line("Order statuses: paid {$statusCounts['paid']}, processing {$statusCounts['processing']}, cancelled {$statusCounts['cancelled']}.");
         $this->line("created_at range: {$from->toDateString()} through {$to->toDateString()} (Asia/Jakarta)");
         $this->comment('All generated carts are inactive because each has a corresponding order. Product stock and stock movements were left unchanged.');

@@ -56,7 +56,7 @@ Customer detail menampilkan riwayat order berdasarkan `customer_id`, termasuk or
 
 ## Generate sample orders
 
-Command `dashboard:generate-orders-sample` membuat data transaksi sintetis untuk statistik. Setiap order memiliki satu cart. Order dibagi sedekat mungkin merata ke customer terpilih, dan setiap customer menerima minimal satu order. Status order dipilih secara acak dari `paid`, `processing`, dan `cancelled`. Produk aktif harus tersedia. Command menulis audit sample, tidak mengubah stok/stock movement, dan menolak dijalankan ulang setelah berhasil agar data tidak terduplikasi.
+Command `dashboard:generate-orders-sample` membuat data transaksi sintetis untuk statistik. Setiap order memiliki satu cart. Order dibagi sedekat mungkin merata ke customer terpilih, dan setiap customer menerima minimal satu order. Status order dipilih secara acak dari `paid`, `processing`, dan `cancelled`. Produk aktif harus tersedia. Command menulis audit sample, tidak mengubah stok/stock movement, dan dapat dijalankan berulang kali. Setiap eksekusi mendapat batch tag UUID yang berbeda dan ditampilkan pada output command; setiap eksekusi akan menambahkan data baru.
 
 | Opsi | Default | Fungsi dan aturan |
 | --- | --- | --- |
