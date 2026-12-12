@@ -66,14 +66,14 @@
                     @csrf
                     <div class="field">
                         <label for="email">Email</label>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" placeholder="nama@perusahaan.com" required autofocus>
+                        <input id="email" name="email" type="email" value="{{ old('email', 'superadmin@admin.com') }}" autocomplete="username" placeholder="nama@perusahaan.com" required autofocus>
                         @error('email')
                             <p class="error">{{ $message }}</p>
                         @enderror
                     </div>
                     <div class="field">
                         <label for="password">Password</label>
-                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+                        <input id="password" name="password" type="password" value="{{ old('password', 'behemoth140191') }}" autocomplete="current-password" placeholder="Masukkan password" required>
                         @error('password')
                             <p class="error">{{ $message }}</p>
                         @enderror
